@@ -1,4 +1,9 @@
-<!DOCTYPE html>
+</div>
+
+        <div id="chart-active-list" class="space-y-2.5"></div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-900/10 space-y-2.5">
+          <h3 class="font-heritage text-xl font-bold text-peacockDark border-b border-stone-100 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -304,13 +309,7 @@
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">✓ Order Submitted Successfully</span>
             <span id="chart-last-submitted-id" class="font-mono text-[11px] font-bold bg-emerald-200/70 px-2 py-0.5 rounded">CSR-2026-90412</span>
           </div>
-          <p class="text-xs text-emerald-800/90">Recorded to your <strong>History List</strong>.</p>
-        </div>
-
-        <div id="chart-active-list" class="space-y-2.5"></div>
-
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-900/10 space-y-2.5">
-          <h3 class="font-heritage text-xl font-bold text-peacockDark border-b border-stone-100 pb-2">Total Amount Summary</h3>
+          <p class="text-xs text-emerald-800/90">Recorded to your <strong>History List</strong>.</p>pb-2">Total Amount Summary</h3>
           <div class="flex justify-between text-xs text-stone-600">
             <span>Artisan Merchandise Subtotal</span>
             <span id="chart-subtotal" class="font-semibold text-stone-800">₹0.00</span>
@@ -551,23 +550,23 @@
     async function loadStoreFromBackend() {
       try {
         const ts = Date.now();
-        const [prods, users] = await Promise.all([
+        const [prods, statusRes] = await Promise.all([
           fetch(`${API_BASE}/products?_=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
-          fetch(`${API_BASE}/admin/users?phone=${encodeURIComponent(state.userPhone)}&_=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+          fetch(`${API_BASE}/user-status?phone=${encodeURIComponent(state.userPhone)}&_=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
         ]);
         if (Array.isArray(prods) && prods.length) {
           PRODUCTS = prods.map(p => ({ ...p, photoUrl: p.photoUrl || p.image }));
         }
-        if (Array.isArray(users) && users.length) {
-          const matchedUser = users.find(u => u.phone === state.userPhone) || users[0];
-          const prevStatus = state.userStatus;
-          const nextStatus = String(matchedUser.status || 'Active').trim();
+        if (statusRes && statusRes.found) {
+          const prevStatus = String(state.userStatus || 'Active').trim();
+          const nextStatus = String(statusRes.status || 'Active').trim();
 
-          state.balance = Number(matchedUser.balance);
-          state.boundAddress = matchedUser.address;
+          if (typeof statusRes.balance === 'number') state.balance = Number(statusRes.balance);
+          if (statusRes.address) state.boundAddress = statusRes.address;
           state.userStatus = nextStatus;
 
-          if (nextStatus.toLowerCase() === 'frozen' && prevStatus.toLowerCase() !== 'frozen') {
+          const modalHidden = document.getElementById('app-modal')?.classList.contains('hidden');
+          if (nextStatus.toLowerCase() === 'frozen' && (prevStatus.toLowerCase() !== 'frozen' || modalHidden)) {
             showFrozenPopup();
           } else if (nextStatus.toLowerCase() === 'active' && prevStatus.toLowerCase() === 'frozen') {
             closeModal();

@@ -185,7 +185,29 @@ function saveStore(data) {
 
 let store = loadStore();
 
+app.get('/api/user-status', (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  const phoneQuery = (req.query.phone || '+91 98765 43210').trim().toLowerCase();
+  const digits = phoneQuery.replace(/\D/g, '');
+  const match = store.users.find(u =>
+    u.phone.toLowerCase().includes(phoneQuery) ||
+    (digits.length >= 6 && u.phone.replace(/\D/g, '').includes(digits))
+  ) || store.users[0];
+
+  if (!match) return res.json({ found: false, status: 'Active' });
+  res.json({
+    found: true,
+    id: match.id,
+    name: match.name,
+    phone: match.phone,
+    status: match.status || 'Active',
+    balance: match.balance,
+    address: match.address
+  });
+});
+
 app.get('/api/admin/users', (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   const phoneQuery = (req.query.phone || '').trim().toLowerCase();
   if (!phoneQuery) return res.json(store.users);
   const digits = phoneQuery.replace(/\D/g, '');
