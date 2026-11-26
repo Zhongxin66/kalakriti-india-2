@@ -10,7 +10,11 @@ const DATA_FILE = path.join(__dirname, 'store-data.json');
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '..')));
+app.use(express.static(__dirname, { index: 'index.html' }));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 const SEED_DATA = {
   users: [
@@ -74,120 +78,64 @@ const SEED_DATA = {
   products: [
     {
       code: 'IND-101',
-      name: 'Banarasi Katan Silk Saree',
+      name: 'Banarasi Katan Silk Brocade Dupatta',
       category: 'Textiles',
       origin: 'Varanasi, Uttar Pradesh',
-      artisan: 'Ustad Zubair Ansari (3rd Gen Weaver)',
-      price: 6850,
-      material: '100% Pure Mulberry Katan Silk & Gold Zari',
-      dimensions: '6.3 Meters (Includes 0.8m Blouse Piece)',
+      artisan: 'Master Weaver Tariq Ansari',
+      price: 4850,
+      material: 'Pure Mulberry Katan Silk & Real Zari',
+      dimensions: '2.5m × 0.9m',
       featured: true,
       favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1610030469983-98e565763779?auto=format&fit=crop&w=600&q=80',
       description: 'Handwoven over 18 days on a traditional pit loom using pure zari brocade motifs inspired by Mughal floral jaal.'
     },
     {
       code: 'IND-102',
       name: 'Jaipur Blue Pottery Royal Vase',
-      category: 'Decor',
+      category: 'Pottery',
       origin: 'Jaipur, Rajasthan',
-      artisan: 'Kripal Singh Pottery Guild',
-      price: 2450,
-      material: 'Quartz Stone Powder, Multani Mitti & Natural Cobalt',
-      dimensions: 'Height: 30 cm • Diameter: 16 cm',
+      artisan: 'Smt. Pushpa Kumari',
+      price: 2290,
+      material: 'Quartz Clay, Cobalt Oxide & Quartz Glaze',
+      dimensions: '28 cm H × 16 cm Dia',
       featured: true,
       favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=80',
-      description: 'Zero-clay Persian-Rajasthani glazed ceramic fired at low temperatures with hand-painted cobalt and turquoise lotus arabesques.'
+      image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80',
+      description: 'Kiln-fired turquoise and cobalt blue ceramic vessel painted by hand with traditional Persian arabesque vines.'
     },
     {
       code: 'IND-103',
-      name: 'Bastar Dhokra Brass Dancing Figurine',
-      category: 'Decor',
-      origin: 'Kondagaon, Chhattisgarh',
-      artisan: 'Bastar Tribal Metal Guild',
-      price: 3750,
-      material: 'Lost-Wax Bell Metal (Brass & Bronze Alloy)',
-      dimensions: 'Height: 22 cm • Width: 14 cm • Weight: 1.4 kg',
+      name: 'Channapatna Lacquered Wooden Horse Pair',
+      category: 'Woodcraft',
+      origin: 'Channapatna, Karnataka',
+      artisan: 'Harish Gowda',
+      price: 1450,
+      material: 'Ivory Wood & Natural Vegetable Lac',
+      dimensions: '21 cm H × 15 cm W',
       featured: true,
       favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=700&q=80',
-      description: 'Cast using the 4,000-year-old ancient lost-wax (Cire Perdue) technique; every single clay mold is broken after casting.'
+      image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
+      description: 'Turned on a hand lathe from seasoned dudhi wood and finished with glossy, food-safe plant lac colors.'
     },
     {
       code: 'IND-104',
-      name: 'Kashmiri Sozni Pashmina Shawl',
+      name: 'Kutch Mirrorwork Embroidered Cushion Set',
       category: 'Textiles',
-      origin: 'Srinagar, Jammu & Kashmir',
-      artisan: 'Farooq Ahmad Dar Handloom Cooperative',
-      price: 8900,
-      material: '100% Ladakhi Changthangi Cashmere Wool',
-      dimensions: '200 cm × 100 cm • Featherweight 145g',
+      origin: 'Bhujodi, Gujarat',
+      artisan: 'Vankar Meghji Bhai',
+      price: 2680,
+      material: 'Handspun Organic Cotton & Abhla Mirrors',
+      dimensions: '40 cm × 40 cm (Set of 2)',
       featured: true,
       favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=700&q=80',
-      description: 'Hand-spun on a wooden charkha and embroidered with delicate Sozni needlework depicting traditional Chinar leaves.'
-    },
-    {
-      code: 'IND-105',
-      name: 'Channapatna Lacquer Wooden Toys',
-      category: 'Folk Art',
-      origin: 'Channapatna, Karnataka',
-      artisan: 'Bavikere Craft Cluster (GI Tagged)',
-      price: 1490,
-      material: 'Seasoned Ivory Wood & Organic Vegetable Dyes',
-      dimensions: 'Set of 7 Figurines • Box: 28 × 18 cm',
-      featured: false,
-      favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80',
-      description: 'Turned on hand lathes and polished with natural screw-pine leaves, turmeric, and kumkum lacquer — 100% child-safe.'
-    },
-    {
-      code: 'IND-106',
-      name: 'Madhubani Mithila Tree of Life Painting',
-      category: 'Folk Art',
-      origin: 'Madhubani, Bihar',
-      artisan: 'Sita Devi Heritage Collective',
-      price: 3200,
-      material: 'Handmade Cotton Paper & Natural Mineral Pigments',
-      dimensions: '56 cm × 38 cm (Unframed)',
-      featured: false,
-      favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80',
-      description: 'Painted with bamboo twigs and natural ochre, indigo, and vermilion celebrating harmony between nature and cosmic energy.'
-    },
-    {
-      code: 'IND-107',
-      name: 'Hand-Tooled Kolhapuri Leather Chappals',
-      category: 'Textiles',
-      origin: 'Kolhapur, Maharashtra',
-      artisan: 'Subhashrao Footwear Artisans',
-      price: 1850,
-      material: 'Vegetable-Tanned Bagru Leather & Cotton Cord',
-      dimensions: 'Sizes UK 6–11 • Hand-Braided Veni Strap',
-      featured: false,
-      favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80',
-      description: 'Crafted without a single iron nail; cured with natural haritaki fruit extracts and hand-punched geometric medallions.'
-    },
-    {
-      code: 'IND-108',
-      name: 'Kutch Mirror-Work Cushion Set (Pair)',
-      category: 'Textiles',
-      origin: 'Bhuj, Gujarat',
-      artisan: 'Rabari Women Embroidery Guild',
-      price: 1650,
-      material: 'Handloom Kala Cotton & Hand-Cut Abhla Mirrors',
-      dimensions: '40 cm × 40 cm (Set of 2 Covers)',
-      featured: false,
-      favoriteOnly: false,
-      image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=700&q=80',
-      description: 'Intricate chain-stitch embroidery encasing shimmering glass mirrors in vibrant desert-sunset hues.'
+      image: 'https://images.unsplash.com/photo-1584589167171-541ce45f1eea?auto=format&fit=crop&w=600&q=80',
+      description: 'Intricate Rabari & Ahir hand embroidery accented with hand-cut reflective mirrors and tassels.'
     },
     {
       code: 'IND-109',
       name: 'Tanjore Gold-Leaf Collector Krishna Panel',
-      category: 'Folk Art',
+      category: 'Art',
       origin: 'Thanjavur, Tamil Nadu',
       artisan: 'Rajeshwaran Sthapathi',
       price: 12400,
@@ -195,7 +143,7 @@ const SEED_DATA = {
       dimensions: '38 cm × 30 cm',
       featured: false,
       favoriteOnly: true,
-      image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80',
       description: 'Exclusive code-lookup edition crafted with raised gesso relief and genuine gold foil; hidden from standard catalog browsing.'
     }
   ],
@@ -294,7 +242,7 @@ app.post('/api/products', (req, res) => {
     dimensions: p.dimensions || 'Standard',
     featured: Boolean(p.featured),
     favoriteOnly: Boolean(p.favoriteOnly),
-    image: p.image || p.photoUrl || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80',
+    image: p.image || p.photoUrl || 'https://images.unsplash.com/photo-1610030469983-98e565763779?auto=format&fit=crop&w=600&q=80',
     description: p.description || ''
   };
 
