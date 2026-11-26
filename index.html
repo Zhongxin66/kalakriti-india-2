@@ -410,19 +410,24 @@
     <nav aria-label="Home Bar Navigation" class="bg-white/95 backdrop-blur-md border-t border-amber-900/15 px-2 py-2 sticky bottom-0 z-30">
       <div class="grid grid-cols-5 gap-1">
         <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-terracotta bg-terracotta/10">
-          <span class="text-xs font-bold">Home</span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[11px] font-bold">Home</span>
         </button>
         <button onclick="switchTab('market')" data-tab="market" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:text-peacock">
-          <span class="text-xs font-semibold">Market</span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9h18M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M9 14h6"/></svg>
+          <span class="text-[11px] font-semibold">Market</span>
         </button>
         <button onclick="switchTab('favorite')" data-tab="favorite" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:text-peacock">
-          <span class="text-xs font-semibold">Favorite</span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5l-7.2-6.8A4.8 4.8 0 0112 7.2a4.8 4.8 0 017.2 6.5L12 20.5z"/></svg>
+          <span class="text-[11px] font-semibold">Favorite</span>
         </button>
         <button onclick="switchTab('chart')" data-tab="chart" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:text-peacock">
-          <span class="text-xs font-semibold">Chart</span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 10.2a1 1 0 001 .8h8.8a1 1 0 001-.8L20 7H6M9 19.5a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z"/></svg>
+          <span class="text-[11px] font-semibold">Chart</span>
         </button>
         <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-stone-500 hover:text-peacock">
-          <span class="text-xs font-semibold">Profile</span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0"/></svg>
+          <span class="text-[11px] font-semibold">Profile</span>
         </button>
       </div>
     </nav>
@@ -545,22 +550,26 @@
 
     async function loadStoreFromBackend() {
       try {
+        const ts = Date.now();
         const [prods, users] = await Promise.all([
-          fetch(`${API_BASE}/products`).then(r => r.ok ? r.json() : null),
-          fetch(`${API_BASE}/admin/users?phone=${encodeURIComponent(state.userPhone)}`).then(r => r.ok ? r.json() : null)
+          fetch(`${API_BASE}/products?_=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
+          fetch(`${API_BASE}/admin/users?phone=${encodeURIComponent(state.userPhone)}&_=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
         ]);
         if (Array.isArray(prods) && prods.length) {
           PRODUCTS = prods.map(p => ({ ...p, photoUrl: p.photoUrl || p.image }));
         }
-        if (Array.isArray(users) && users[0]) {
+        if (Array.isArray(users) && users.length) {
+          const matchedUser = users.find(u => u.phone === state.userPhone) || users[0];
           const prevStatus = state.userStatus;
-          state.balance = Number(users[0].balance);
-          state.boundAddress = users[0].address;
-          state.userStatus = users[0].status || 'Active';
+          const nextStatus = String(matchedUser.status || 'Active').trim();
 
-          if (state.userStatus === 'Frozen' && prevStatus !== 'Frozen') {
+          state.balance = Number(matchedUser.balance);
+          state.boundAddress = matchedUser.address;
+          state.userStatus = nextStatus;
+
+          if (nextStatus.toLowerCase() === 'frozen' && prevStatus.toLowerCase() !== 'frozen') {
             showFrozenPopup();
-          } else if (state.userStatus === 'Active' && prevStatus === 'Frozen') {
+          } else if (nextStatus.toLowerCase() === 'active' && prevStatus.toLowerCase() === 'frozen') {
             closeModal();
             showToast('✓ Your account is now Active');
           }
@@ -594,17 +603,18 @@
     }
 
     function setupFrozenGuard() {
-      document.addEventListener('click', (event) => {
-        if (state.userStatus !== 'Frozen') return;
+      const blockIfFrozen = (event) => {
+        if (String(state.userStatus).toLowerCase() !== 'frozen') return;
         if (event.target.closest('#frozen-warning-box')) return;
 
-        const clickedBtn = event.target.closest('button, a');
-        if (clickedBtn) {
+        const clickedInteractive = event.target.closest('button, a, [onclick]');
+        if (clickedInteractive) {
           event.preventDefault();
           event.stopPropagation();
           showFrozenPopup();
         }
-      }, true);
+      };
+      document.addEventListener('click', blockIfFrozen, true);
     }
 
     function renderProductPhoto(product, sizeClass = 'w-full h-36') {
@@ -984,7 +994,7 @@
       setupFrozenGuard();
       renderAll();
       loadStoreFromBackend();
-      setInterval(loadStoreFromBackend, 3000);
+      setInterval(loadStoreFromBackend, 1500);
     });
   </script>
 </body>
