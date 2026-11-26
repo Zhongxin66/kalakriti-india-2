@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kalakriti-india-app
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KalaKriti India — Handmade Heritage Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            terracotta: '#C84B31',
+            terracottaDark: '#A33822',
+            saffron: '#E08E26',
+            indigoDeep: '#1B2A4A',
+            indigoMid: '#283D69',
+            cream: '#FBF8F3',
+            sand: '#F3ECE0',
+            ink: '#1E1B18',
+            muted: '#6E655F',
+            emeraldCraft: '#1F7A5C',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            soft: '0 8px 28px -6px rgba(27, 42, 74, 0.08), 0 2px 6px -1px rgba(30, 27, 24, 0.04)',
+            card: '0 12px 32px -8px rgba(30, 27, 24, 0.09)',
+            nav: '0 -8px 28px -6px rgba(27, 42, 74, 0.10)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #EFE8DC;
+      color: #1E1B18;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .app-shell {
+      max-width: 440px;
+      min-height: 100dvh;
+      background: #FBF8F3;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(27, 42, 74, 0.16);
+    }
+    .indian-border-top {
+      height: 4px;
+      background: linear-gradient(90deg, #E08E26 0%, #C84B31 35%, #1F7A5C 70%, #1B2A4A 100%);
+    }
+    .certificate-frame {
+      background: linear-gradient(165deg, #FFFDF9 0%, #FDF7EA 55%, #F8EFE0 100%);
+      border: 1.5px solid #DEC496;
+      position: relative;
+    }
+    .certificate-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(200, 75, 49, 0.35);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .cert-seal {
+      background: radial-gradient(circle at 30% 30%, #F6C85F, #D4881E 72%, #9F5E0C 100%);
+      box-shadow: 0 6px 16px rgba(159, 94, 12, 0.32), inset 0 1px 2px rgba(255,255,255,0.65);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body>
+  <div class="mx-auto app-shell flex flex-col justify-between pb-24">
+    <div class="indian-border-top w-full sticky top-0 z-40"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2 w-[90%] max-w-[390px]">
+      <div class="bg-indigoDeep text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 border border-white/15">
+        <span id="toast-icon" class="w-6 h-6 rounded-full bg-saffron/20 text-saffron flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+        <p id="toast-text" class="text-xs font-medium leading-snug"></p>
+      </div>
+    </div>
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <main id="view-home" class="tab-view px-4 pt-4 space-y-5 animate-fade-up">
+      <!-- Clean Header: Only Company Name & Logo -->
+      <header class="bg-white rounded-3xl p-4 shadow-soft border border-sand flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-indigoDeep flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="27" stroke="#F3C669" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.75"/>
+            <path d="M32 13C36.5 20 37 27.5 32 34C27 27.5 27.5 20 32 13Z" fill="#F3C669"/>
+            <path d="M32 34C25 32 18.5 26.5 17 19C24.5 19.5 30 24.5 32 34Z" fill="#E08E26"/>
+            <path d="M32 34C39 32 45.5 26.5 47 19C39.5 19.5 34 24.5 32 34Z" fill="#E08E26"/>
+            <path d="M32 35C24 37 17.5 42.5 16 49C23.5 48.5 29.5 43.5 32 35Z" fill="#C84B31"/>
+            <path d="M32 35C40 37 46.5 42.5 48 49C40.5 48.5 34.5 43.5 32 35Z" fill="#C84B31"/>
+            <circle cx="32" cy="34" r="4.2" fill="#FFF8EB"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-2xl font-bold tracking-tight text-indigoDeep leading-none">
+            KalaKriti <span class="text-terracotta">India</span>
+          </h1>
+          <p class="text-[11px] font-medium text-muted mt-1 tracking-wide">
+            Authentic Indian Handmade &amp; Artisan Guild
+          </p>
+        </div>
+      </header>
+
+      <!-- 4 Featured Products Detail Section -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Featured Collection</p>
+            <h2 class="font-display text-xl font-bold text-ink">Signature Handmade Creations</h2>
+          </div>
+          <button onclick="switchTab('market')" class="text-xs font-semibold text-terracotta hover:text-terracottaDark flex items-center gap-1">
+            View All <span>→</span>
+          </button>
+        </div>
+        <div id="home-featured-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Company Delivery Service Section -->
+      <section class="bg-white rounded-3xl p-4 shadow-soft border border-sand space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emeraldCraft/10 text-emeraldCraft flex items-center justify-center text-base font-bold">✈</div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emeraldCraft">Logistics &amp; Fulfillment</p>
+              <h3 class="font-display text-lg font-bold text-ink leading-tight">KalaKriti Insured Delivery Service</h3>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emeraldCraft/10 text-emeraldCraft text-[10px] font-bold">PAN-INDIA</span>
+        </div>
+
+        <p class="text-xs text-muted leading-relaxed">
+          Every piece is packed in multi-layer shockproof archival craft crates with tamper-evident seals and full transit insurance from artisan cluster to doorstep.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="bg-cream rounded-2xl p-2.5 border border-sand text-center">
+            <p class="text-xs font-bold text-indigoDeep">2–4 Days</p>
+            <p class="text-[10px] text-muted mt-0.5">Metro Air Express</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-2.5 border border-sand text-center">
+            <p class="text-xs font-bold text-indigoDeep">4–7 Days</p>
+            <p class="text-[10px] text-muted mt-0.5">Pan-India Surface</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-2.5 border border-sand text-center">
+            <p class="text-xs font-bold text-emeraldCraft">100% Insured</p>
+            <p class="text-[10px] text-muted mt-0.5">Breakage &amp; Loss</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Official Indian Business Warranty Certificate -->
+      <section class="certificate-frame rounded-3xl p-4 shadow-card space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigoDeep text-amber-200 text-[10px] font-bold tracking-wider uppercase">
+              <span>🇮🇳</span> Govt. of India MSME Registered
+            </span>
+            <p class="font-mono text-[10px] text-terracotta font-semibold mt-1.5">CERT NO: IN-KK-GI-2026/8841</p>
+            <h3 class="font-display text-xl font-bold text-indigoDeep leading-tight mt-0.5">
+              Certificate of Authenticity &amp; Craft Warranty
+            </h3>
+            <p class="text-[10px] font-semibold text-muted uppercase tracking-wider mt-0.5">
+              KalaKriti Handlooms &amp; Crafts Pvt. Ltd. (Bharat Guild)
+            </p>
+          </div>
+          <div class="cert-seal w-14 h-14 rounded-full flex flex-col items-center justify-center text-center shrink-0 border-2 border-amber-200/80">
+            <span class="text-[8px] font-extrabold text-indigoDeep tracking-tighter leading-none">BHARAT</span>
+            <span class="font-display text-xs font-bold text-indigoDeep leading-tight">GI • HM</span>
+            <span class="text-[7px] font-bold text-terracotta uppercase leading-none">VERIFIED</span>
+          </div>
+        </div>
+
+        <!-- Official Indian Business & Statutory Codes -->
+        <div class="bg-white/85 rounded-2xl p-3 border border-amber-900/15 grid grid-cols-2 gap-x-3 gap-y-2">
+          <div>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-muted">Corporate Identity No. (CIN)</p>
+            <p class="font-mono text-[10.5px] font-semibold text-indigoDeep mt-0.5">U17299RJ1998PTC014892</p>
+          </div>
+          <div>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-muted">GST Registration (GSTIN)</p>
+            <p class="font-mono text-[10.5px] font-semibold text-indigoDeep mt-0.5">08AABCK4921M1Z4</p>
+          </div>
+          <div>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-muted">Udyam MSME Code</p>
+            <p class="font-mono text-[10.5px] font-semibold text-ink mt-0.5">UDYAM-RJ-17-0049281</p>
+          </div>
+          <div>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-muted">Import-Export Code (IEC)</p>
+            <p class="font-mono text-[10.5px] font-semibold text-ink mt-0.5">AABCK4921M • DGFT</p>
+          </div>
+          <div>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-muted">Handloom &amp; Craft Mark</p>
+            <p class="font-mono text-[10.5px] font-semibold text-emeraldCraft mt-0.5">HLM-IN-2026-99310</p>
+          </div>
+          <div>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-muted">GI Registry Act, 1999</p>
+            <p class="font-mono text-[10.5px] font-semibold text-terracotta mt-0.5">GI-AUTH-BHARAT-04</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-ink/85 leading-relaxed">
+          This statutory instrument certifies that every artifact bearing the <strong class="text-indigoDeep">KalaKriti Seal</strong> is 100% hand-crafted in India under the Geographical Indications of Goods (Registration &amp; Protection) Act, 1999, and carries a <strong class="text-terracotta">24-Month Full Replacement &amp; Craftsmanship Warranty</strong>.
+        </p>
+
+        <div class="pt-2 border-t border-amber-900/15 flex items-end justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-indigoDeep p-1 grid grid-cols-3 gap-0.5 shrink-0" aria-hidden="true">
+              <span class="bg-amber-200 rounded-[1px]"></span><span class="bg-amber-200 rounded-[1px]"></span><span class="bg-transparent"></span>
+              <span class="bg-amber-200 rounded-[1px]"></span><span class="bg-saffron rounded-[1px]"></span><span class="bg-amber-200 rounded-[1px]"></span>
+              <span class="bg-transparent"></span><span class="bg-amber-200 rounded-[1px]"></span><span class="bg-amber-200 rounded-[1px]"></span>
+            </div>
+            <div>
+              <p class="text-[9px] font-semibold text-muted">Statutory Compliance:</p>
+              <p class="text-[10px] font-bold text-indigoDeep">✓ RoC Jaipur &amp; Ministry of Textiles</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-display italic text-base font-bold text-indigoDeep leading-none">R. K. Sharma</p>
+            <p class="text-[9px] font-bold uppercase tracking-wider text-terracotta mt-1">Registrar &amp; Director</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 2. MARKET VIEW ==================== -->
+    <main id="view-market" class="tab-view hidden px-4 pt-4 space-y-4 animate-fade-up">
+      <div class="bg-white rounded-3xl p-4 shadow-soft border border-sand">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Artisan Bazaar</p>
+            <h2 class="font-display text-2xl font-bold text-indigoDeep">Handmade Marketplace</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-muted bg-cream px-3 py-1 rounded-full border border-sand">8 Crafts</span>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="market-categories" class="flex gap-2 overflow-x-auto no-scrollbar pt-3 pb-0.5"></div>
+      </div>
+
+      <div id="market-product-list" class="space-y-3.5"></div>
+    </main>
+
+    <!-- ==================== 3. FAVORITE VIEW ==================== -->
+    <main id="view-favorite" class="tab-view hidden px-4 pt-4 space-y-4 animate-fade-up">
+      <div class="bg-white rounded-3xl p-4 shadow-soft border border-sand space-y-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Code Lookup</p>
+          <h2 class="font-display text-2xl font-bold text-indigoDeep">Search by Product Code</h2>
+          <p class="text-xs text-muted mt-0.5">Enter a product code and tap Search to inspect details and save with the heart icon.</p>
+        </div>
+
+        <form id="fav-search-form" onsubmit="handleFavoriteSearch(event)" class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input
+              id="fav-code-input"
+              type="text"
+              placeholder="Enter product code (e.g. IND-101)"
+              autocomplete="off"
+              class="w-full bg-cream border border-sand focus:border-terracotta focus:bg-white rounded-2xl pl-3.5 pr-8 py-2.5 text-xs font-mono font-semibold text-ink placeholder:font-sans placeholder:font-normal placeholder:text-muted outline-none transition"
+            />
+            <button
+              type="button"
+              id="fav-clear-btn"
+              onclick="clearFavoriteSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-sand text-muted hover:text-ink text-[10px] font-bold flex items-center justify-center"
+              title="Clear search"
+            >✕</button>
+          </div>
+          <button
+            type="submit"
+            class="px-4 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.98] text-white text-xs font-bold shadow-sm transition shrink-0"
+          >
+            Search
+          </button>
+        </form>
+      </div>
+
+      <!-- Search Result Container (Populated only after Search) -->
+      <div id="fav-search-result"></div>
+
+      <!-- Saved Favorite Item List -->
+      <section class="bg-white rounded-3xl p-4 shadow-soft border border-sand space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Saved Collection</p>
+            <h3 class="font-display text-xl font-bold text-indigoDeep">Favorite Item List</h3>
+          </div>
+          <span class="text-xs text-terracotta">♥</span>
+        </div>
+        <div id="favorite-items-list" class="space-y-2.5"></div>
+      </section>
+    </main>
+
+    <!-- ==================== 4. CHART VIEW ==================== -->
+    <main id="view-chart" class="tab-view hidden px-4 pt-4 space-y-4 animate-fade-up">
+      <div class="bg-white rounded-3xl p-4 shadow-soft border border-sand flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Selected Bag</p>
+          <h2 class="font-display text-2xl font-bold text-indigoDeep">Chart &amp; Order Summary</h2>
+        </div>
+        <button
+          onclick="switchTab('market')"
+          class="px-3 py-1.5 rounded-xl bg-cream hover:bg-sand text-indigoDeep text-xs font-bold border border-sand transition"
+        >
+          + Add More
+        </button>
+      </div>
+
+      <!-- Items Added From Market -->
+      <div id="chart-items-list" class="space-y-3"></div>
+
+      <!-- Total Amount & Submit Card -->
+      <div id="chart-summary-card" class="bg-white rounded-3xl p-4 shadow-soft border border-sand space-y-3 hidden">
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-muted">
+            <span>Items Subtotal</span>
+            <span id="chart-subtotal" class="font-mono font-semibold text-ink">₹0.00</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Craft GST (5%)</span>
+            <span id="chart-gst" class="font-mono font-semibold text-ink">₹0.00</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Insured Express Delivery</span>
+            <span class="font-semibold text-emeraldCraft">FREE</span>
+          </div>
+          <div class="pt-2 border-t border-dashed border-sand flex items-baseline justify-between">
+            <span class="text-sm font-bold text-indigoDeep">Total Amount</span>
+            <span id="chart-grand-total" class="font-mono text-lg font-bold text-terracotta">₹0.00</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button
+            onclick="submitChartOrder()"
+            class="flex-1 py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-white text-xs font-bold shadow-sm transition"
+          >
+            Submit Order ✓
+          </button>
+          <button
+            onclick="clearChart()"
+            class="py-3 px-4 rounded-2xl bg-cream hover:bg-sand text-muted hover:text-ink text-xs font-bold border border-sand transition"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 5. PROFILE VIEW ==================== -->
+    <main id="view-profile" class="tab-view hidden px-4 pt-4 space-y-4 animate-fade-up">
+      <!-- Member Card: Phone, Credit Score 100, VIP1, Balance Box -->
+      <section class="bg-gradient-to-br from-indigoDeep via-indigoMid to-indigoDeep text-white rounded-3xl p-4 shadow-card space-y-4 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-display text-xl font-bold text-amber-300 shrink-0">
+              AK
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="font-display text-xl font-bold leading-none truncate">Aarav Kulkarni</h2>
+                <span class="px-2 py-0.5 rounded-full bg-saffron text-indigoDeep text-[10px] font-extrabold tracking-wide shrink-0">
+                  VIP1
+                </span>
+              </div>
+              <p id="profile-phone" class="font-mono text-xs text-white/85 mt-1.5">+91 98765 43210</p>
+            </div>
+          </div>
+
+          <div class="bg-white/10 border border-white/15 rounded-2xl px-3 py-2 text-right shrink-0">
+            <p class="text-[9px] font-bold uppercase tracking-wider text-amber-200/90">Credit Score</p>
+            <p id="profile-credit" class="font-mono text-base font-bold text-white leading-tight mt-0.5">100</p>
+          </div>
+        </div>
+
+        <!-- Balance Box (No Top Up button) -->
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-white/75">Account Balance</p>
+            <p id="profile-balance" class="font-mono text-xl font-bold text-amber-300 mt-0.5">₹ 25,450.00</p>
+          </div>
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emeraldCraft/25 text-emerald-200 border border-emerald-300/20">
+            Active Wallet
+          </span>
+        </div>
+      </section>
+
+      <!-- Profile Menu List: Statement, History, Bind Address, Company Address, Logout -->
+      <section class="bg-white rounded-3xl p-2 shadow-soft border border-sand divide-y divide-sand/70">
+        <button onclick="openProfileDrawer('statement')" class="w-full flex items-center justify-between p-3.5 hover:bg-cream/70 rounded-2xl transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigoDeep/10 text-indigoDeep flex items-center justify-center text-sm font-bold">📄</span>
+            <div>
+              <p class="text-xs font-bold text-ink">Statement</p>
+              <p class="text-[11px] text-muted">Account ledger &amp; transaction summary</p>
+            </div>
+          </div>
+          <span class="text-muted text-sm">›</span>
+        </button>
+
+        <button onclick="openProfileDrawer('history')" class="w-full flex items-center justify-between p-3.5 hover:bg-cream/70 rounded-2xl transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-saffron/15 text-saffron flex items-center justify-center text-sm font-bold">🕒</span>
+            <div>
+              <p class="text-xs font-bold text-ink">History</p>
+              <p class="text-[11px] text-muted">Submitted orders &amp; purchase records</p>
+            </div>
+          </div>
+          <span class="text-muted text-sm">›</span>
+        </button>
+
+        <button onclick="openProfileDrawer('address')" class="w-full flex items-center justify-between p-3.5 hover:bg-cream/70 rounded-2xl transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-emeraldCraft/15 text-emeraldCraft flex items-center justify-center text-sm font-bold">📍</span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-ink">Bind Address</p>
+              <p id="profile-bound-address-preview" class="text-[11px] text-muted truncate max-w-[230px]">42 Residency Road, Bengaluru, KA 560025</p>
+            </div>
+          </div>
+          <span class="text-muted text-sm">›</span>
+        </button>
+
+        <button onclick="openProfileDrawer('company')" class="w-full flex items-center justify-between p-3.5 hover:bg-cream/70 rounded-2xl transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-sm font-bold">🏛</span>
+            <div>
+              <p class="text-xs font-bold text-ink">Company Address</p>
+              <p class="text-[11px] text-muted">KalaKriti Craft House, Johari Bazar, Jaipur</p>
+            </div>
+          </div>
+          <span class="text-muted text-sm">›</span>
+        </button>
+
+        <button onclick="openProfileDrawer('logout')" class="w-full flex items-center justify-between p-3.5 hover:bg-red-50/70 rounded-2xl transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-sm font-bold">⎋</span>
+            <div>
+              <p class="text-xs font-bold text-red-600">Logout</p>
+              <p class="text-[11px] text-muted">Sign out of current member session</p>
+            </div>
+          </div>
+          <span class="text-red-400 text-sm">›</span>
+        </button>
+      </section>
+
+      <!-- Dynamic Drawer Panel for Selected Profile Option -->
+      <section id="profile-drawer" class="hidden bg-white rounded-3xl p-4 shadow-soft border border-sand space-y-3 animate-fade-up">
+        <div class="flex items-center justify-between border-b border-sand pb-2.5">
+          <h3 id="profile-drawer-title" class="font-display text-lg font-bold text-indigoDeep">Details</h3>
+          <button onclick="closeProfileDrawer()" class="text-xs font-bold text-muted hover:text-ink px-2 py-1 rounded-lg bg-cream">Close ✕</button>
+        </div>
+        <div id="profile-drawer-body" class="text-xs text-ink space-y-2.5"></div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR (5 TABS) ==================== -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur-md border-t border-sand shadow-nav z-40">
+      <div class="grid grid-cols-5 px-1 py-1.5">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-terracotta bg-terracotta/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+          </svg>
+          <span class="text-[10px] font-bold mt-0.5">Home</span>
+        </button>
+
+        <button data-tab="market" onclick="switchTab('market')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-indigoDeep transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7l1.5 12h11L19 7M9 11v4m6-4v4M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>
+          </svg>
+          <span class="text-[10px] font-semibold mt-0.5">Market</span>
+        </button>
+
+        <button data-tab="favorite" onclick="switchTab('favorite')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-indigoDeep transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/>
+          </svg>
+          <span class="text-[10px] font-semibold mt-0.5">Favorite</span>
+        </button>
+
+        <button data-tab="chart" onclick="switchTab('chart')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-indigoDeep transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="text-[10px] font-semibold mt-0.5">Chart</span>
+        </button>
+
+        <button data-tab="profile" onclick="switchTab('profile')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-indigoDeep transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          <span class="text-[10px] font-semibold mt-0.5">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div> <script>
+    const PRODUCTS = [
+      {
+        code: 'IND-101',
+        name: 'Banarasi Katan Silk Brocade Dupatta',
+        category: 'Textiles',
+        origin: 'Varanasi, Uttar Pradesh',
+        artisan: 'Master Weaver Tariq Ansari',
+        price: 4850,
+        material: 'Pure Mulberry Katan Silk & Real Zari',
+        dimensions: '2.5m × 0.9m',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1610030469983-98e565763779?auto=format&fit=crop&w=600&q=80',
+        description: 'Handwoven on a traditional pit loom over 18 days featuring classic floral jangla motifs and antique gold zari border.'
+      },
+      {
+        code: 'IND-102',
+        name: 'Jaipur Blue Pottery Royal Vase',
+        category: 'Pottery',
+        origin: 'Jaipur, Rajasthan',
+        artisan: 'Smt. Pushpa Kumari',
+        price: 2290,
+        material: 'Quartz Clay, Cobalt Oxide & Quartz Glaze',
+        dimensions: '28 cm H × 16 cm Dia',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80',
+        description: 'Kiln-fired turquoise and cobalt blue ceramic vessel painted by hand with traditional Persian arabesque vines.'
+      },
+      {
+        code: 'IND-103',
+        name: 'Channapatna Lacquered Wooden Horse Pair',
+        category: 'Woodcraft',
+        origin: 'Channapatna, Karnataka',
+        artisan: 'Harish Gowda',
+        price: 1450,
+        material: 'Ivory Wood & Natural Vegetable Lac',
+        dimensions: '21 cm H × 15 cm W',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
+        description: 'Turned on a hand lathe from seasoned dudhi wood and finished with glossy, food-safe plant lac colors.'
+      },
+      {
+        code: 'IND-104',
+        name: 'Kutch Mirrorwork Embroidered Cushion Set',
+        category: 'Textiles',
+        origin: 'Bhujodi, Gujarat',
+        artisan: 'Vankar Meghji Bhai',
+        price: 2680,
+        material: 'Handspun Organic Cotton & Abhla Mirrors',
+        dimensions: '40 cm × 40 cm (Set of 2)',
+        featured: true,
+        image: 'https://images.unsplash.com/photo-1584589167171-541ce45f1eea?auto=format&fit=crop&w=600&q=80',
+        description: 'Intricate Rabari & Ahir hand embroidery accented with hand-cut reflective mirrors and tassels.'
+      },
+      {
+        code: 'IND-105',
+        name: 'Bastar Dhokra Brass Nandi Bull Sculpture',
+        category: 'Metalwork',
+        origin: 'Kondagaon, Chhattisgarh',
+        artisan: 'Ramesh Baghel',
+        price: 3420,
+        material: 'Bell Metal (Lost-Wax Cast Brass)',
+        dimensions: '19 cm H × 24 cm L',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1605647540924-852290f6b0d5?auto=format&fit=crop&w=600&q=80',
+        description: 'Cast using the 4,000-year-old lost-wax method with fine beeswax wirework details unique to every casting.'
+      },
+      {
+        code: 'IND-106',
+        name: 'Madhubani Mithila Tree of Life Painting',
+        category: 'Art',
+        origin: 'Madhubani, Bihar',
+        artisan: 'Smt. Sunita Devi',
+        price: 3150,
+        material: 'Handmade Cotton Rag Paper & Mineral Pigments',
+        dimensions: '45 cm × 35 cm (Unframed)',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80',
+        description: 'Fine nib and bamboo-twig brushwork depicting sacred peacocks, fish, and solar motifs in natural earth hues.'
+      },
+      {
+        code: 'IND-107',
+        name: 'Kashmiri Sozni Pashmina Shawl',
+        category: 'Textiles',
+        origin: 'Srinagar, Jammu & Kashmir',
+        artisan: 'Ghulam Nabi Dar',
+        price: 8900,
+        material: 'Pure Ladakhi Pashmina Wool',
+        dimensions: '2.0m × 1.0m',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1606760227091-3dd1c63d7814?auto=format&fit=crop&w=600&q=80',
+        description: 'Feather-light Pashmina wrap adorned with delicate needle-worked chinar and paisley vines.'
+      },
+      {
+        code: 'IND-108',
+        name: 'Moradabad Hand-Engraved Brass Urli Bowl',
+        category: 'Metalwork',
+        origin: 'Moradabad, Uttar Pradesh',
+        artisan: 'Zafar Ali',
+        price: 2790,
+        material: 'Solid Hammered & Engraved Brass',
+        dimensions: '14 cm H × 30 cm Dia',
+        featured: false,
+        image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80',
+        description: 'Traditional festive centerpiece bowl with hand-chiseled floral engravings for floating flowers and diyas.'
+      }
+    ];
+
+    const state = {
+      activeTab: 'home',
+      selectedCategory: 'All',
+      marketQty: Object.fromEntries(PRODUCTS.map(p => [p.code, 1])),
+      favorites: ['IND-101', 'IND-102'],
+      searchedCode: null,
+      chart: [
+        { code: 'IND-102', qty: 1 },
+        { code: 'IND-103', qty: 2 }
+      ],
+      orderHistory: [
+        {
+          id: 'ORD-2026-85219',
+          date: '28 Oct 2026, 01:40 PM',
+          total: 5402.25,
+          items: [{ code: 'IND-102', name: 'Jaipur Blue Pottery Royal Vase', qty: 2, price: 2290 }]
+        }
+      ],
+      balance: 25450.00,
+      creditScore: 100,
+      vipTier: 'VIP1',
+      phone: '+91 98765 43210',
+      address: {
+        name: 'Aarav Kulkarni',
+        phone: '+91 98765 43210',
+        line1: '42 Residency Road, Shanthala Nagar',
+        city: 'Bengaluru, Karnataka',
+        pin: '560025'
+      },
+      activeDrawer: null,
+      loggedOut: false
+    };
+
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatINRShort(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN', {
+        maximumFractionDigits: 0
+      });
+    }
+
+    function getProductByCode(code) {
+      if (!code) return null;
+      return PRODUCTS.find(p => p.code.toUpperCase() === code.trim().toUpperCase()) || null;
+    }
+
+    function getFallbackImage(product) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2A4A"/><stop offset="100%" stop-color="#C84B31"/></linearGradient></defs>
+        <rect width="400" height="400" fill="url(#g)"/>
+        <circle cx="200" cy="175" r="72" fill="#F3C669" fill-opacity="0.18"/>
+        <text x="200" y="170" text-anchor="middle" fill="#F3C669" font-family="monospace" font-size="22" font-weight="bold">${product.code}</text>
+        <text x="200" y="205" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15">${product.category} • India</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-view').forEach(el => {
+        el.classList.toggle('hidden', el.id !== `view-${tabName}`);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('text-terracotta', active);
+        btn.classList.toggle('bg-terracotta/10', active);
+        btn.classList.toggle('text-muted', !active);
+        const label = btn.querySelector('span');
+        if (label) {
+          label.classList.toggle('font-bold', active);
+          label.classList.toggle('font-semibold', !active);
+        }
+      });
+      if (tabName === 'market') renderMarket();
+      if (tabName === 'favorite') renderFavorites();
+      if (tabName === 'chart') renderChart();
+      if (tabName === 'profile') renderProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomeFeatured() {
+      const container = document.getElementById('home-featured-list');
+      const featured = PRODUCTS.filter(p => p.featured).slice(0, 4);
+      container.innerHTML = featured.map(p => `
+        <article class="bg-white rounded-3xl p-3.5 shadow-soft border border-sand flex gap-3.5">
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            onerror="this.onerror=null;this.src='${getFallbackImage(p)}';"
+            class="w-24 h-28 rounded-2xl object-cover shrink-0 bg-sand"
+          />
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-semibold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-md">${p.code}</span>
+                <span class="text-[10px] font-semibold text-muted truncate">${p.origin}</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink leading-snug mt-1 line-clamp-1">${p.name}</h3>
+              <p class="text-[11px] text-muted line-clamp-2 mt-0.5 leading-relaxed">${p.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 mt-1 border-t border-sand/70">
+              <span class="font-mono text-sm font-bold text-indigoDeep">${formatINRShort(p.price)}</span>
+              <button
+                onclick="quickAddFromHome('${p.code}')"
+                class="px-3 py-1 rounded-xl bg-indigoDeep hover:bg-indigoMid text-white text-[11px] font-bold transition"
+              >
+                Add to Chart
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function quickAddFromHome(code) {
+      addToChart(code, 1);
+      switchTab('chart');
+    }
+
+    function renderMarket() {
+      const categories = ['All', 'Textiles', 'Pottery', 'Woodcraft', 'Metalwork', 'Art'];
+      const catEl = document.getElementById('market-categories');
+      catEl.innerHTML = categories.map(cat => {
+        const isSel = state.selectedCategory === cat;
+        return `<button
+          onclick="selectCategory('${cat}')"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            isSel ? 'bg-indigoDeep text-white' : 'bg-cream text-muted hover:text-ink border border-sand'
+          }"
+        >${cat}</button>`;
+      }).join('');
+
+      const listEl = document.getElementById('market-product-list');
+      const filtered = state.selectedCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === state.selectedCategory);
+
+      listEl.innerHTML = filtered.map(p => {
+        const qty = state.marketQty[p.code] || 1;
+        const isFav = state.favorites.includes(p.code);
+        return `
+          <article class="bg-white rounded-3xl p-3.5 shadow-soft border border-sand space-y-3">
+            <div class="flex gap-3.5">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.onerror=null;this.src='${getFallbackImage(p)}';"
+                class="w-24 h-28 rounded-2xl object-cover shrink-0 bg-sand"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-semibold text-indigoDeep bg-sand px-2 py-0.5 rounded-md">${p.code}</span>
+                  <button
+                    onclick="toggleFavorite('${p.code}', this)"
+                    aria-label="Toggle favorite"
+                    class="w-7 h-7 rounded-full flex items-center justify-center text-sm transition ${
+                      isFav ? 'bg-terracotta/15 text-terracotta' : 'bg-cream text-muted hover:text-terracotta'
+                    }"
+                  >${isFav ? '♥' : '♡'}</button>
+                </div>
+                <h3 class="font-display text-lg font-bold text-ink leading-tight mt-1">${p.name}</h3>
+                <p class="text-[10px] font-semibold text-terracotta mt-0.5">${p.origin} • ${p.artisan}</p>
+                <p class="text-[11px] text-muted mt-1 leading-relaxed line-clamp-2">${p.description}</p>
+              </div>
+            </div>
+
+            <div class="bg-cream rounded-2xl px-3 py-2 border border-sand/80 flex items-center justify-between text-[10px] text-muted">
+              <span class="truncate pr-2"><strong class="text-ink">Craft:</strong> ${p.material}</span>
+              <span class="font-mono shrink-0">${p.dimensions}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div>
+                <p class="text-[9px] font-bold uppercase tracking-wider text-muted">Amount</p>
+                <p class="font-mono text-base font-bold text-indigoDeep">${formatINR(p.price)}</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- - / + Amount Stepper -->
+                <div class="flex items-center bg-cream border border-sand rounded-xl p-0.5">
+                  <button
+                    onclick="changeMarketQty('${p.code}', -1)"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold text-ink hover:bg-sand transition"
+                    aria-label="Decrease amount"
+                  >−</button>
+                  <span class="w-7 text-center font-mono text-xs font-bold text-indigoDeep">${qty}</span>
+                  <button
+                    onclick="changeMarketQty('${p.code}', 1)"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold text-ink hover:bg-sand transition"
+                    aria-label="Increase amount"
+                  >+</button>
+                </div>
+
+                <button
+                  onclick="addToChart('${p.code}', state.marketQty['${p.code}'] || 1)"
+                  class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark active:scale-[0.98] text-white text-xs font-bold shadow-sm transition"
+                >
+                  Add to Chart
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderMarket();
+    }
+
+    function changeMarketQty(code, delta) {
+      const current = state.marketQty[code] || 1;
+      state.marketQty[code] = Math.max(1, Math.min(20, current + delta));
+      renderMarket();
+    }
+
+    function handleFavoriteSearch(event) {
+      event.preventDefault();
+      const input = document.getElementById('fav-code-input');
+      const query = input.value.trim().toUpperCase();
+      const clearBtn = document.getElementById('fav-clear-btn');
+      clearBtn.classList.toggle('hidden', !query);
+
+      if (!query) {
+        state.searchedCode = null;
+        renderFavorites();
+        showToast('Please enter a product code to search', '!');
+        return;
+      }
+
+      const found = getProductByCode(query);
+      state.searchedCode = found ? found.code : query;
+      renderFavorites();
+    }
+
+    function clearFavoriteSearch() {
+      const input = document.getElementById('fav-code-input');
+      input.value = '';
+      document.getElementById('fav-clear-btn').classList.add('hidden');
+      state.searchedCode = null;
+      renderFavorites();
+      input.focus();
+    }
+
+    function toggleFavorite(code, btnEl = null) {
+      const idx = state.favorites.indexOf(code);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast(`Removed ${code} from Favorite Item List`, '♡');
+      } else {
+        state.favorites.unshift(code);
+        showToast(`Added ${code} to Favorite Item List`, '♥');
+      }
+      if (btnEl) {
+        btnEl.classList.remove('heart-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('heart-pop');
+      }
+      renderFavorites();
+      if (state.activeTab === 'market') renderMarket();
+    }
+
+    function renderFavorites() {
+      const resultEl = document.getElementById('fav-search-result');
+      const listEl = document.getElementById('favorite-items-list');
+
+      if (!state.searchedCode) {
+        resultEl.innerHTML = '';
+      } else {
+        const product = getProductByCode(state.searchedCode);
+        if (!product) {
+          resultEl.innerHTML = `
+            <div class="bg-white rounded-3xl p-4 shadow-soft border border-sand text-center space-y-1.5 animate-fade-up">
+              <p class="text-xs font-bold text-terracotta">No Product Found for "${state.searchedCode}"</p>
+              <p class="text-[11px] text-muted">Check the product code and try searching again.</p>
+            </div>
+          `;
+        } else {
+          const isFav = state.favorites.includes(product.code);
+          resultEl.innerHTML = `
+            <article class="bg-white rounded-3xl p-4 shadow-card border border-terracotta/25 space-y-3 animate-fade-up">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldCraft bg-emeraldCraft/10 px-2.5 py-0.5 rounded-full">
+                  Product Match • ${product.code}
+                </span>
+                <button
+                  onclick="toggleFavorite('${product.code}', this)"
+                  aria-label="Heart mark favorite"
+                  class="w-9 h-9 rounded-full flex items-center justify-center text-lg transition border ${
+                    isFav
+                      ? 'bg-terracotta text-white border-terracotta shadow-sm'
+                      : 'bg-cream text-terracotta border-sand hover:bg-terracotta/10'
+                  }"
+                >${isFav ? '♥' : '♡'}</button>
+              </div>
+
+              <div class="flex gap-3.5">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  onerror="this.onerror=null;this.src='${getFallbackImage(product)}';"
+                  class="w-24 h-28 rounded-2xl object-cover shrink-0 bg-sand"
+                />
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-display text-lg font-bold text-ink leading-tight">${product.name}</h4>
+                  <p class="text-[10px] font-semibold text-muted mt-0.5">${product.origin} • ${product.category}</p>
+                  <p class="text-[11px] text-ink/80 mt-1.5 leading-relaxed">${product.description}</p>
+                  <div class="flex items-center justify-between mt-2">
+                    <span class="font-mono text-sm font-bold text-indigoDeep">${formatINR(product.price)}</span>
+                    <button
+                      onclick="addToChart('${product.code}', 1)"
+                      class="px-3 py-1 rounded-xl bg-indigoDeep text-white text-[11px] font-bold hover:bg-indigoMid transition"
+                    >
+                      + Chart
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+      }
+
+      if (state.favorites.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-cream rounded-2xl p-5 text-center border border-dashed border-sand">
+            <p class="text-xs font-semibold text-muted">Your Favorite Item List is empty.</p>
+            <p class="text-[11px] text-muted mt-0.5">Search a product code above and tap the heart icon to save it here.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = state.favorites.map(code => {
+          const p = getProductByCode(code);
+          if (!p) return '';
+          return `
+            <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-cream border border-sand/80">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.onerror=null;this.src='${getFallbackImage(p)}';"
+                class="w-14 h-14 rounded-xl object-cover shrink-0 bg-sand"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-bold text-terracotta">${p.code}</span>
+                  <span class="text-[10px] text-muted truncate">• ${p.origin}</span>
+                </div>
+                <p class="text-xs font-bold text-ink truncate">${p.name}</p>
+                <p class="font-mono text-xs font-bold text-indigoDeep mt-0.5">${formatINR(p.price)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  onclick="addToChart('${p.code}', 1)"
+                  class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sand text-indigoDeep text-[10px] font-bold border border-sand transition"
+                >
+                  + Chart
+                </button>
+                <button
+                  onclick="toggleFavorite('${p.code}', this)"
+                  class="w-8 h-8 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center text-sm font-bold"
+                  title="Remove from favorites"
+                >♥</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function addToChart(code, qty = 1) {
+      const product = getProductByCode(code);
+      if (!product) return;
+      const existing = state.chart.find(item => item.code === product.code);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.chart.push({ code: product.code, qty });
+      }
+      showToast(`Added ${qty} × ${product.code} to Chart`, '🛒');
+      if (state.activeTab === 'chart') renderChart();
+    }
+
+    function updateChartQty(code, delta) {
+      const idx = state.chart.findIndex(item => item.code === code);
+      if (idx === -1) return;
+      state.chart[idx].qty += delta;
+      if (state.chart[idx].qty <= 0) {
+        state.chart.splice(idx, 1);
+      }
+      renderChart();
+    }
+
+    function clearChart() {
+      state.chart = [];
+      renderChart();
+      showToast('Chart cleared', '🧹');
+    }
+
+    function submitChartOrder() {
+      if (state.chart.length === 0) return;
+
+      let subtotal = 0;
+      const itemsSnapshot = state.chart.map(entry => {
+        const p = getProductByCode(entry.code);
+        const lineTotal = (p ? p.price : 0) * entry.qty;
+        subtotal += lineTotal;
+        return {
+          code: entry.code,
+          name: p ? p.name : entry.code,
+          qty: entry.qty,
+          price: p ? p.price : 0
+        };
+      });
+
+      const gst = subtotal * 0.05;
+      const grandTotal = subtotal + gst;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric'
+      }) + ', ' + now.toLocaleTimeString('en-US', {
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const orderId = 'ORD-2026-' + String(Math.floor(10000 + Math.random() * 90000));
+      state.orderHistory.unshift({
+        id: orderId,
+        date: dateStr,
+        total: grandTotal,
+        items: itemsSnapshot
+      });
+
+      state.chart = [];
+      renderChart();
+      showToast(`Order ${orderId} submitted & saved to History`, '✓');
+    }
+
+    function renderChart() {
+      const listEl = document.getElementById('chart-items-list');
+      const summaryCard = document.getElementById('chart-summary-card');
+
+      if (state.chart.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-sand text-center space-y-2">
+            <p class="text-sm font-bold text-indigoDeep">Your Chart is Empty</p>
+            <p class="text-xs text-muted">Browse the Market and add handmade pieces to see your total here.</p>
+            <button
+              onclick="switchTab('market')"
+              class="mt-2 px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-bold"
+            >
+              Go to Market
+            </button>
+          </div>
+        `;
+        summaryCard.classList.add('hidden');
+        return;
+      }
+
+      summaryCard.classList.remove('hidden');
+      let subtotal = 0;
+
+      listEl.innerHTML = state.chart.map(entry => {
+        const p = getProductByCode(entry.code);
+        if (!p) return '';
+        const lineTotal = p.price * entry.qty;
+        subtotal += lineTotal;
+        return `
+          <article class="bg-white rounded-3xl p-3.5 shadow-soft border border-sand flex gap-3 items-center">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              onerror="this.onerror=null;this.src='${getFallbackImage(p)}';"
+              class="w-16 h-20 rounded-2xl object-cover shrink-0 bg-sand"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-[10px] font-semibold text-terracotta">${p.code}</span>
+                <span class="text-[10px] text-muted">${p.origin}</span>
+              </div>
+              <h3 class="text-xs font-bold text-ink truncate mt-0.5">${p.name}</h3>
+              <p class="font-mono text-xs font-bold text-indigoDeep mt-1">${formatINR(lineTotal)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateChartQty('${p.code}', -1)" class="w-6 h-6 rounded-lg bg-cream border border-sand text-xs font-bold">−</button>
+                <span class="font-mono text-xs font-bold">${entry.qty}</span>
+                <button onclick="updateChartQty('${p.code}', 1)" class="w-6 h-6 rounded-lg bg-cream border border-sand text-xs font-bold">+</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const gst = subtotal * 0.05;
+      const grandTotal = subtotal + gst;
+      document.getElementById('chart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('chart-gst').textContent = formatINR(gst);
+      document.getElementById('chart-grand-total').textContent = formatINR(grandTotal);
+    }
+
+    function renderProfile() {
+      document.getElementById('profile-phone').textContent = state.phone;
+      document.getElementById('profile-credit').textContent = state.creditScore;
+      document.getElementById('profile-balance').textContent = formatINR(state.balance);
+      document.getElementById('profile-bound-address-preview').textContent =
+        `${state.address.line1}, ${state.address.city} ${state.address.pin}`;
+    }
+
+    function openProfileDrawer(type) {
+      const drawer = document.getElementById('profile-drawer');
+      const titleEl = document.getElementById('profile-drawer-title');
+      const bodyEl = document.getElementById('profile-drawer-body');
+      state.activeDrawer = type;
+      drawer.classList.remove('hidden');
+
+      if (type === 'statement') {
+        titleEl.textContent = 'Account Statement';
+        const orderRows = state.orderHistory.map(o => `
+          <div class="flex items-center justify-between py-2 border-b border-sand/70 last:border-none">
+            <div>
+              <p class="font-mono text-[11px] font-bold text-ink">${o.id}</p>
+              <p class="text-[10px] text-muted">${o.date}</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-terracotta">-${formatINR(o.total)}</span>
+          </div>
+        `).join('');
+
+        bodyEl.innerHTML = `
+          <div class="bg-cream rounded-2xl p-3 border border-sand flex justify-between items-center">
+            <span class="text-muted font-medium">Available Balance</span>
+            <span class="font-mono text-sm font-bold text-indigoDeep">${formatINR(state.balance)}</span>
+          </div>
+          <div>${orderRows}</div>
+        `;
+      } else if (type === 'history') {
+        titleEl.textContent = 'Order History';
+        if (state.orderHistory.length === 0) {
+          bodyEl.innerHTML = `<p class="text-muted text-center py-3">No submitted orders yet.</p>`;
+        } else {
+          bodyEl.innerHTML = state.orderHistory.map(o => `
+            <div class="bg-cream rounded-2xl p-3 border border-sand space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-bold text-indigoDeep">${o.id}</span>
+                <span class="font-mono text-xs font-bold text-terracotta">${formatINR(o.total)}</span>
+              </div>
+              <p class="text-[10px] text-muted">${o.date}</p>
+              <div class="pt-1 border-t border-sand/80 space-y-0.5">
+                ${o.items.map(i => `<p class="text-[11px] text-ink">• ${i.name} <span class="font-mono text-muted">(×${i.qty})</span></p>`).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+      } else if (type === 'address') {
+        titleEl.textContent = 'Bind Delivery Address';
+        bodyEl.innerHTML = `
+          <form onsubmit="saveBoundAddress(event)" class="space-y-2.5">
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-muted">Recipient Name</label>
+              <input id="addr-name" type="text" value="${state.address.name}" required class="w-full mt-1 bg-cream border border-sand rounded-xl px-3 py-2 text-xs outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-muted">Street / House Address</label>
+              <input id="addr-line1" type="text" value="${state.address.line1}" required class="w-full mt-1 bg-cream border border-sand rounded-xl px-3 py-2 text-xs outline-none focus:border-terracotta" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold uppercase tracking-wider text-muted">City &amp; State</label>
+                <input id="addr-city" type="text" value="${state.address.city}" required class="w-full mt-1 bg-cream border border-sand rounded-xl px-3 py-2 text-xs outline-none focus:border-terracotta" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold uppercase tracking-wider text-muted">PIN Code</label>
+                <input id="addr-pin" type="text" value="${state.address.pin}" required class="w-full mt-1 bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-mono outline-none focus:border-terracotta" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigoDeep hover:bg-indigoMid text-white text-xs font-bold transition">
+              Save Bound Address
+            </button>
+          </form>
+        `;
+      } else if (type === 'company') {
+        titleEl.textContent = 'Company Address';
+        bodyEl.innerHTML = `
+          <div class="bg-cream rounded-2xl p-3.5 border border-sand space-y-1.5 leading-relaxed">
+            <p class="font-bold text-indigoDeep">KalaKriti Handlooms &amp; Crafts Pvt. Ltd.</p>
+            <p class="text-muted">Craft Heritage Tower, 18 Johari Bazar Road, Jaipur, Rajasthan 302003, India</p>
+            <p class="font-mono text-[11px] text-ink pt-1">CIN: U17299RJ1998PTC014892</p>
+            <p class="font-mono text-[11px] text-ink">GSTIN: 08AABCK4921M1Z4</p>
+          </div>
+        `;
+      } else if (type === 'logout') {
+        titleEl.textContent = 'Confirm Logout';
+        bodyEl.innerHTML = `
+          <p class="text-muted leading-relaxed">Are you sure you want to log out of member account <strong class="text-ink">${state.phone}</strong>?</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="confirmLogout()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+              Logout
+            </button>
+            <button onclick="closeProfileDrawer()" class="px-4 py-2.5 rounded-xl bg-cream border border-sand text-xs font-bold text-muted">
+              Cancel
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function saveBoundAddress(event) {
+      event.preventDefault();
+      state.address.name = document.getElementById('addr-name').value.trim();
+      state.address.line1 = document.getElementById('addr-line1').value.trim();
+      state.address.city = document.getElementById('addr-city').value.trim();
+      state.address.pin = document.getElementById('addr-pin').value.trim();
+      renderProfile();
+      showToast('Delivery address bound successfully', '📍');
+      closeProfileDrawer();
+    }
+
+    function confirmLogout() {
+      closeProfileDrawer();
+      showToast('Logged out of current session', '⎋');
+      switchTab('home');
+    }
+
+    function closeProfileDrawer() {
+      state.activeDrawer = null;
+      document.getElementById('profile-drawer').classList.add('hidden');
+    }
+
+    renderHomeFeatured();
+    renderMarket();
+    renderFavorites();
+    renderChart();
+    renderProfile();
+  </script>
+</body>
+</html>

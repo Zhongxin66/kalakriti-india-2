@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalaKriti India — Backend Admin Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            terracotta: '#C84B31',
+            terracottaDark: '#A33822',
+            saffron: '#E08E26',
+            indigoDeep: '#1B2A4A',
+            indigoMid: '#283D69',
+            cream: '#FBF8F3',
+            sand: '#F3ECE0',
+            ink: '#1E1B18',
+            muted: '#6E655F',
+            emeraldCraft: '#1F7A5C',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            soft: '0 8px 28px -6px rgba(27, 42, 74, 0.08), 0 2px 6px -1px rgba(30, 27, 24, 0.04)',
+            card: '0 14px 36px -10px rgba(27, 42, 74, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #EFE8DC;
+      color: #1E1B18;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .indian-border-top {
+      height: 4px;
+      background: linear-gradient(90deg, #E08E26 0%, #C84B31 35%, #1F7A5C 70%, #1B2A4A 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="indian-border-top w-full sticky top-0 z-40"></div>
+
+  <div id="toast" class="fixed top-5 right-5 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2 max-w-sm">
+    <div class="bg-indigoDeep text-white px-4 py-3 rounded-2xl shadow-card flex items-center gap-2.5 border border-white/15">
+      <span id="toast-icon" class="w-6 h-6 rounded-full bg-emeraldCraft/30 text-emerald-200 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+      <p id="toast-text" class="text-xs font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <header class="bg-white border-b border-sand shadow-soft">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-indigoDeep flex items-center justify-center shrink-0 shadow-sm">
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="27" stroke="#F3C669" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.8"/>
+            <path d="M32 13C36.5 20 37 27.5 32 34C27 27.5 27.5 20 32 13Z" fill="#F3C669"/>
+            <path d="M32 34C25 32 18.5 26.5 17 19C24.5 19.5 30 24.5 32 34Z" fill="#E08E26"/>
+            <path d="M32 34C39 32 45.5 26.5 47 19C39.5 19.5 34 24.5 32 34Z" fill="#E08E26"/>
+            <path d="M32 35C24 37 17.5 42.5 16 49C23.5 48.5 29.5 43.5 32 35Z" fill="#C84B31"/>
+            <path d="M32 35C40 37 46.5 42.5 48 49C40.5 48.5 34.5 43.5 32 35Z" fill="#C84B31"/>
+            <circle cx="32" cy="34" r="4.2" fill="#FFF8EB"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display text-2xl font-bold text-indigoDeep leading-none">
+              KalaKriti <span class="text-terracotta">Backend Admin</span>
+            </h1>
+            <span id="api-status-badge" class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emeraldCraft/10 text-emeraldCraft border border-emeraldCraft/20">
+              ● API Ready
+            </span>
+          </div>
+          <p class="text-xs text-muted mt-1">User Management • Product Catalog • Bound Address &amp; Delivery Photo</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-2xl bg-cream p-1 border border-sand overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="Admin Sections">
+          <button type="button" id="nav-tab-users" onclick="switchAdminTab('users')" class="px-3 py-2 rounded-xl text-xs font-extrabold transition bg-indigoDeep text-white shadow-xs whitespace-nowrap">
+            User Management
+          </button>
+          <button type="button" id="nav-tab-products" onclick="switchAdminTab('products')" class="px-3 py-2 rounded-xl text-xs font-extrabold transition text-muted hover:text-ink whitespace-nowrap">
+            Product Management
+          </button>
+          <button type="button" id="nav-tab-address" onclick="switchAdminTab('address')" class="px-3 py-2 rounded-xl text-xs font-extrabold transition text-muted hover:text-ink whitespace-nowrap">
+            Address Detail
+          </button>
+        </div>
+        <button onclick="toggleApiDrawer()" class="px-3.5 py-2 rounded-xl bg-cream hover:bg-sand text-indigoDeep border border-sand text-xs font-bold transition flex items-center gap-1.5">
+          <span>{ }</span>
+          <span class="hidden sm:inline">API &amp; Audit Log</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- USER MANAGEMENT -->
+        <div id="section-user-management" class="space-y-5 animate-fade-up">
+          <section class="bg-white rounded-3xl p-5 shadow-soft border border-sand space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Directory Lookup</p>
+                <h2 class="font-display text-2xl font-bold text-indigoDeep">Search User by Phone Number</h2>
+              </div>
+              <span class="font-mono text-[11px] text-muted bg-cream px-2.5 py-1 rounded-xl border border-sand">4 Sample Accounts</span>
+            </div>
+
+            <form id="phone-search-form" onsubmit="handleSearchSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <input id="search-phone-input" type="text" value="+91 98765 43210" placeholder="Enter user phone number (e.g. +91 98765 43210)" class="w-full bg-cream border border-sand focus:border-terracotta focus:bg-white rounded-2xl pl-4 pr-9 py-3 text-sm font-mono font-semibold text-ink outline-none transition" />
+                <button type="button" onclick="clearSearchInput()" title="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-sand/90 hover:bg-sand text-muted hover:text-ink text-xs font-bold flex items-center justify-center transition">✕</button>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition shrink-0">
+                Search User
+              </button>
+            </form>
+
+            <div class="space-y-1.5 pt-1">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Quick Sample Accounts:</p>
+              <div id="sample-user-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+          </section>
+
+          <section id="user-detail-container" class="animate-fade-up"></section>
+          <section id="edit-user-panel" class="hidden bg-white rounded-3xl p-5 shadow-card border-2 border-indigoDeep/15 space-y-5 animate-fade-up"></section>
+        </div>
+
+        <!-- PRODUCT MANAGEMENT -->
+        <div id="section-product-management" class="hidden space-y-5 animate-fade-up">
+          <section class="bg-white rounded-3xl p-5 shadow-soft border border-sand space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Catalog &amp; Code Lookup Rules</p>
+                <h2 class="font-display text-2xl font-bold text-indigoDeep">Product Management</h2>
+              </div>
+              <button type="button" onclick="openAddProductForm()" class="px-4 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition flex items-center gap-1.5">
+                <span>+ Add Product</span>
+              </button>
+            </div>
+            <div id="product-stats-row" class="grid grid-cols-3 gap-2.5"></div>
+          </section>
+
+          <section id="product-form-panel" class="hidden bg-white rounded-3xl p-5 shadow-card border-2 border-indigoDeep/15 space-y-4 animate-fade-up"></section>
+
+          <section class="bg-white rounded-3xl p-5 shadow-soft border border-sand space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-emeraldCraft">App Storefront Preview</p>
+                <h3 class="font-display text-xl font-bold text-indigoDeep">App Favorite Code Search Simulator</h3>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emeraldCraft/10 text-emeraldCraft border border-emeraldCraft/20">FAVORITE BAR</span>
+            </div>
+            <form onsubmit="handleSimulatorSearch(event)" class="flex gap-2">
+              <input id="sim-code-input" type="text" placeholder="Enter product code (e.g. IND-109)..." class="flex-1 bg-cream border border-sand focus:border-emeraldCraft focus:bg-white rounded-2xl px-3.5 py-2.5 text-xs font-mono font-bold uppercase text-ink outline-none transition" />
+              <button type="submit" class="px-4 py-2.5 rounded-2xl bg-indigoDeep hover:bg-indigoMid text-white text-xs font-bold transition shrink-0">Simulate Search</button>
+            </form>
+            <div id="sim-result-container" class="pt-1"></div>
+          </section>
+
+          <section class="bg-white rounded-3xl p-5 shadow-soft border border-sand space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-muted">Configured Items</p>
+                <h3 class="font-display text-xl font-bold text-indigoDeep">Artisan Product Catalog</h3>
+              </div>
+              <span id="catalog-count-badge" class="font-mono text-xs font-semibold text-indigoDeep bg-cream px-3 py-1 rounded-full border border-sand"></span>
+            </div>
+            <div id="admin-product-list" class="space-y-3"></div>
+          </section>
+        </div>
+
+        <!-- ADDRESS DETAIL -->
+        <div id="section-address-detail" class="hidden space-y-5 animate-fade-up">
+          <section class="bg-white rounded-3xl p-5 shadow-soft border border-sand space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Dispatch &amp; Route Lookup</p>
+                <h2 class="font-display text-2xl font-bold text-indigoDeep">Customer Address &amp; Delivery Detail</h2>
+              </div>
+              <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigoDeep/5 text-indigoDeep border border-indigoDeep/10">BOUND ADDRESS</span>
+            </div>
+
+            <form id="address-phone-search-form" onsubmit="handleAddressSearchSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <input id="search-address-phone-input" type="text" value="+91 98765 43210" placeholder="Enter user phone number (e.g. +91 98765 43210)" class="w-full bg-cream border border-sand focus:border-terracotta focus:bg-white rounded-2xl pl-4 pr-9 py-3 text-sm font-mono font-semibold text-ink outline-none transition" />
+                <button type="button" onclick="clearAddressSearchInput()" title="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-sand/90 hover:bg-sand text-muted hover:text-ink text-xs font-bold flex items-center justify-center transition">✕</button>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark active:scale-[0.99] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition shrink-0">Search</button>
+            </form>
+
+            <div class="space-y-1.5 pt-1">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Quick Sample Accounts:</p>
+              <div id="address-sample-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+          </section>
+
+          <section id="address-detail-container" class="animate-fade-up"></section>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: API & AUDIT LOG -->
+      <aside id="api-audit-panel" class="lg:col-span-5 bg-white rounded-3xl p-5 shadow-soft border border-sand space-y-4">
+        <div class="flex items-center justify-between border-b border-sand pb-3">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Backend Telemetry</p>
+            <h2 class="font-display text-xl font-bold text-indigoDeep">REST Endpoints &amp; Audit Log</h2>
+          </div>
+          <span class="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigoDeep/5 text-indigoDeep border border-indigoDeep/10">LIVE STATE</span>
+        </div>
+
+        <div class="bg-indigoDeep text-white rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="last-api-method" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emeraldCraft text-white">GET</span>
+            <span id="last-api-status" class="font-mono text-[10px] text-amber-200">200 OK</span>
+          </div>
+          <p id="last-api-url" class="font-mono text-xs text-amber-100 break-all">GET /api/admin/users?phone=%2B91%2098765%2043210</p>
+          <pre id="last-api-payload" class="font-mono text-[10.5px] text-white/85 bg-black/25 rounded-xl p-2.5 overflow-x-auto no-scrollbar max-h-36"></pre>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted">Recent Admin Updates</h3>
+            <span id="audit-count-label" class="font-mono text-[11px] font-semibold text-indigoDeep">0 logs</span>
+          </div>
+          <div id="audit-log-list" class="space-y-2.5 max-h-[380px] overflow-y-auto no-scrollbar pr-0.5"></div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    const COMPANY_ORIGIN_ADDRESS = 'Craft Heritage Tower, 18 Johari Bazar Road, Jaipur, Rajasthan 302003, India';
+    const API_BASE = 'http://localhost:4000/api';
+
+    const initialUsers = [
+      {
+        id: 'USR-1001',
+        name: 'Aarav Kulkarni',
+        phone: '+91 98765 43210',
+        vipTier: 'VIP1',
+        creditScore: 100,
+        balance: 25450.00,
+        status: 'Active',
+        address: '42 Residency Road, Shanthala Nagar, Bengaluru, KA 560025',
+        trackingNumber: 'KKD-IN-8849201',
+        deliveryStatus: 'In Transit — Bengaluru Hub',
+        passwordMasked: '••••••••••',
+        lastLogin: '26 Nov 2026, 03:42 PM'
+      },
+      {
+        id: 'USR-1002',
+        name: 'Meera Nair',
+        phone: '+91 98111 22334',
+        vipTier: 'VIP3',
+        creditScore: 96,
+        balance: 48900.00,
+        status: 'Active',
+        address: '19 Marine Drive Heritage Lane, Kochi, KL 682001',
+        trackingNumber: 'KKD-IN-8849318',
+        deliveryStatus: 'Out for Delivery',
+        passwordMasked: '••••••••••••',
+        lastLogin: '26 Nov 2026, 01:15 PM'
+      },
+      {
+        id: 'USR-1003',
+        name: 'Rohan Deshmukh',
+        phone: '+91 97654 32109',
+        vipTier: 'VIP2',
+        creditScore: 78,
+        balance: 6250.00,
+        status: 'Frozen',
+        address: '88 FC Road Craft Arcade, Pune, MH 411004',
+        trackingNumber: 'KKD-IN-8849405',
+        deliveryStatus: 'Packed at Jaipur Guild',
+        passwordMasked: '•••••••••',
+        lastLogin: '24 Nov 2026, 07:28 PM'
+      },
+      {
+        id: 'USR-1004',
+        name: 'Kavita Joshi',
+        phone: '+91 99201 55432',
+        vipTier: 'VIP4',
+        creditScore: 100,
+        balance: 82300.00,
+        status: 'Active',
+        address: '14 Johari Craft Enclave, Jaipur, RJ 302003',
+        trackingNumber: 'KKD-IN-8849522',
+        deliveryStatus: 'Delivered',
+        passwordMasked: '•••••••••••••',
+        lastLogin: '26 Nov 2026, 04:01 PM'
+      }
+    ];
+
+    const initialProducts = [
+      {
+        code: 'IND-101',
+        name: 'Banarasi Katan Silk Saree',
+        category: 'Textiles',
+        origin: 'Varanasi, Uttar Pradesh',
+        artisan: 'Ustad Zubair Ansari (3rd Gen Weaver)',
+        price: 6850,
+        material: '100% Pure Mulberry Katan Silk & Gold Zari',
+        dimensions: '6.3 Meters (Includes 0.8m Blouse Piece)',
+        featured: true,
+        favoriteOnly: false,
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80',
+        description: 'Handwoven over 18 days on a traditional pit loom using pure zari brocade motifs inspired by Mughal floral jaal.'
+      },
+      {
+        code: 'IND-102',
+        name: 'Jaipur Blue Pottery Royal Vase',
+        category: 'Decor',
+        origin: 'Jaipur, Rajasthan',
+        artisan: 'Kripal Singh Pottery Guild',
+        price: 2450,
+        material: 'Quartz Stone Powder, Multani Mitti & Natural Cobalt',
+        dimensions: 'Height: 30 cm • Diameter: 16 cm',
+        featured: true,
+        favoriteOnly: false,
+        image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=80',
+        description: 'Zero-clay Persian-Rajasthani glazed ceramic fired at low temperatures with hand-painted cobalt and turquoise lotus arabesques.'
+      },
+      {
+        code: 'IND-103',
+        name: 'Bastar Dhokra Brass Dancing Figurine',
+        category: 'Decor',
+        origin: 'Kondagaon, Chhattisgarh',
+        artisan: 'Bastar Tribal Metal Guild',
+        price: 3750,
+        material: 'Lost-Wax Bell Metal (Brass & Bronze Alloy)',
+        dimensions: 'Height: 22 cm • Width: 14 cm • Weight: 1.4 kg',
+        featured: true,
+        favoriteOnly: false,
+        image: 'https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=700&q=80',
+        description: 'Cast using the 4,000-year-old ancient lost-wax (Cire Perdue) technique; every single clay mold is broken after casting.'
+      },
+      {
+        code: 'IND-104',
+        name: 'Kashmiri Sozni Pashmina Shawl',
+        category: 'Textiles',
+        origin: 'Srinagar, Jammu & Kashmir',
+        artisan: 'Farooq Ahmad Dar Handloom Cooperative',
+        price: 8900,
+        material: '100% Ladakhi Changthangi Cashmere Wool',
+        dimensions: '200 cm × 100 cm • Featherweight 145g',
+        featured: true,
+        favoriteOnly: false,
+        image: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=700&q=80',
+        description: 'Hand-spun on a wooden charkha and embroidered with delicate Sozni needlework depicting traditional Chinar leaves.'
+      },
+      {
+        code: 'IND-109',
+        name: 'Tanjore Gold-Leaf Collector Krishna Panel',
+        category: 'Folk Art',
+        origin: 'Thanjavur, Tamil Nadu',
+        artisan: 'Rajeshwaran Sthapathi',
+        price: 12400,
+        material: '22K Gold Foil, Chalk Gesso & Teak Wood',
+        dimensions: '38 cm × 30 cm',
+        featured: false,
+        favoriteOnly: true,
+        image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80',
+        description: 'Exclusive code-lookup edition crafted with raised gesso relief and genuine gold foil; hidden from standard catalog browsing.'
+      }
+    ];
+
+    const state = {
+      backendOnline: false,
+      activeSection: 'users',
+      users: JSON.parse(JSON.stringify(initialUsers)),
+      products: JSON.parse(JSON.stringify(initialProducts)),
+      selectedUserId: 'USR-1001',
+      addressUserId: 'USR-1001',
+      addressNotFoundQuery: null,
+      generatedMapPhotoReady: false,
+      generatedMapUserId: null,
+      notFoundQuery: null,
+      isEditing: false,
+      editDraft: null,
+      productFormMode: null,
+      editingProductCode: null,
+      productDraft: null,
+      simulatorQuery: 'IND-109',
+      auditLogs: [
+        {
+          id: 'AUD-901',
+          time: 'Today, 04:02 PM',
+          userName: 'Kavita Joshi',
+          phone: '+91 99201 55432',
+          summary: 'Verified VIP4 & Credit Score 100 on artisan catalog checkout'
+        }
+      ]
+    };
+
+    async function apiCall(path, options = {}) {
+      const res = await fetch(`${API_BASE}${path}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || `HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function syncFromBackend() {
+      try {
+        const [usersData, productsData, logsData] = await Promise.all([
+          apiCall('/admin/users'),
+          apiCall('/products'),
+          apiCall('/admin/logs')
+        ]);
+        if (Array.isArray(usersData) && usersData.length) state.users = usersData;
+        if (Array.isArray(productsData) && productsData.length) state.products = productsData;
+        if (Array.isArray(logsData)) state.auditLogs = logsData;
+        state.backendOnline = true;
+        document.getElementById('api-status-badge').textContent = '● Live SQLite API';
+      } catch (_) {
+        state.backendOnline = false;
+        document.getElementById('api-status-badge').textContent = '● Local Preview Mode';
+      }
+      renderSampleChips();
+      renderUserDetail();
+      renderEditPanel();
+      renderAuditLogs();
+      if (state.activeSection === 'products') renderProductManagement();
+      if (state.activeSection === 'address') renderAddressDetailSection();
+    }
+
+    function formatINR(amount) {
+      return '₹' + Number(amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function findUserByPhone(query) {
+      const cleanQ = (query || '').trim().toLowerCase();
+      const digitsQ = cleanQ.replace(/\D/g, '');
+      if (!cleanQ) return null;
+      return state.users.find(u =>
+        u.phone.toLowerCase().includes(cleanQ) ||
+        (digitsQ.length >= 6 && u.phone.replace(/\D/g, '').includes(digitsQ))
+      ) || null;
+    }
+
+    function getSelectedUser() {
+      return state.users.find(u => u.id === state.selectedUserId) || null;
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function setApiPreview(method, url, payloadObj, status = '200 OK') {
+      const methodEl = document.getElementById('last-api-method');
+      methodEl.textContent = method;
+      methodEl.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded text-white ' + (method === 'PATCH' || method === 'PUT' ? 'bg-terracotta' : 'bg-emeraldCraft');
+      document.getElementById('last-api-status').textContent = status;
+      document.getElementById('last-api-url').textContent = `${method} ${url}`;
+      document.getElementById('last-api-payload').textContent = JSON.stringify(payloadObj, null, 2);
+    }
+
+    function toggleApiDrawer() {
+      document.getElementById('api-audit-panel').classList.toggle('hidden');
+    }
+
+    function switchAdminTab(section) {
+      state.activeSection = section;
+      const isUsers = section === 'users';
+      const isProducts = section === 'products';
+      const isAddress = section === 'address';
+
+      document.getElementById('nav-tab-users').className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap ' + (isUsers ? 'bg-indigoDeep text-white shadow-xs' : 'text-muted hover:text-ink');
+      document.getElementById('nav-tab-products').className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap ' + (isProducts ? 'bg-indigoDeep text-white shadow-xs' : 'text-muted hover:text-ink');
+      document.getElementById('nav-tab-address').className = 'px-3 py-2 rounded-xl text-xs font-extrabold transition whitespace-nowrap ' + (isAddress ? 'bg-indigoDeep text-white shadow-xs' : 'text-muted hover:text-ink');
+
+      document.getElementById('section-user-management').classList.toggle('hidden', !isUsers);
+      document.getElementById('section-product-management').classList.toggle('hidden', !isProducts);
+      document.getElementById('section-address-detail').classList.toggle('hidden', !isAddress);
+
+      if (isProducts) renderProductManagement();
+      else if (isAddress) renderAddressDetailSection();
+    }
+
+    function renderSampleChips() {
+      const chipsEl = document.getElementById('sample-user-chips');
+      chipsEl.innerHTML = state.users.map(u => {
+        const isCurrent = u.id === state.selectedUserId && !state.notFoundQuery;
+        return `<button type="button" onclick="selectSamplePhone('${u.phone}')" class="px-3 py-1.5 rounded-xl text-left border transition flex items-center gap-2 ${isCurrent ? 'bg-indigoDeep text-white border-indigoDeep' : 'bg-cream hover:bg-sand text-ink border-sand'}"><span class="font-mono text-[11px] font-semibold">${u.phone}</span><span class="text-[10px] ${isCurrent ? 'text-amber-200' : 'text-muted'}">${u.name.split(' ')[0]}</span></button>`;
+      }).join('');
+    }
+
+    function selectSamplePhone(phone) {
+      document.getElementById('search-phone-input').value = phone;
+      performPhoneSearch(phone);
+    }
+
+    function clearSearchInput() {
+      document.getElementById('search-phone-input').value = '';
+      state.selectedUserId = null;
+      state.notFoundQuery = null;
+      state.isEditing = false;
+      state.editDraft = null;
+      renderSampleChips();
+      renderUserDetail();
+      renderEditPanel();
+    }
+
+    function handleSearchSubmit(event) {
+      event.preventDefault();
+      performPhoneSearch(document.getElementById('search-phone-input').value.trim());
+    }
+
+    function performPhoneSearch(rawPhone) {
+      state.isEditing = false;
+      state.editDraft = null;
+      const match = findUserByPhone(rawPhone);
+      if (match) {
+        state.selectedUserId = match.id;
+        state.notFoundQuery = null;
+        setApiPreview('GET', `/api/admin/users?phone=${encodeURIComponent(rawPhone)}`, { found: true, user: match }, '200 OK');
+      } else {
+        state.selectedUserId = null;
+        state.notFoundQuery = rawPhone;
+        setApiPreview('GET', `/api/admin/users?phone=${encodeURIComponent(rawPhone)}`, { found: false }, '404 NOT FOUND');
+      }
+      renderSampleChips();
+      renderUserDetail();
+      renderEditPanel();
+    }
+
+    function renderUserDetail() {
+      const container = document.getElementById('user-detail-container');
+      const user = getSelectedUser();
+      if (!user) {
+        container.innerHTML = state.notFoundQuery
+          ? `<div class="bg-white rounded-3xl p-5 shadow-soft border border-terracotta/25 text-center text-xs font-bold text-terracotta">No User Found for "${state.notFoundQuery}"</div>`
+          : '';
+        return;
+      }
+      const isFrozen = user.status === 'Frozen';
+      container.innerHTML = `
+        <article class="bg-white rounded-3xl p-5 shadow-card border border-sand space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-4">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-indigoDeep leading-none">${user.name}</h3>
+              <p class="font-mono text-xs font-semibold text-terracotta mt-1.5">${user.phone}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold border ${isFrozen ? 'bg-red-50 text-red-700 border-red-200' : 'bg-emeraldCraft/10 text-emeraldCraft border-emeraldCraft/25'}">${isFrozen ? '❄ Frozen' : '● Active'}</span>
+              <button type="button" onclick="openEditUser()" class="px-4 py-2 rounded-xl bg-indigoDeep hover:bg-indigoMid text-white text-xs font-bold shadow-sm transition">Edit User</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-cream rounded-2xl p-3.5 border border-sand"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Amount / Balance</p><p class="font-mono text-lg font-bold text-indigoDeep mt-1">${formatINR(user.balance)}</p></div>
+            <div class="bg-cream rounded-2xl p-3.5 border border-sand"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Credit Score</p><p class="font-mono text-lg font-bold text-emeraldCraft mt-1">${user.creditScore}</p></div>
+            <div class="bg-cream rounded-2xl p-3.5 border border-sand"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">VIP Tier</p><p class="font-mono text-lg font-bold text-saffron mt-1">${user.vipTier}</p></div>
+          </div>
+        </article>
+      `;
+    }
+
+    function openEditUser() {
+      const user = getSelectedUser();
+      if (!user) return;
+      state.isEditing = true;
+      state.editDraft = {
+        balanceMode: 'add',
+        balanceDeltaInput: '',
+        creditScore: user.creditScore,
+        vipTier: user.vipTier,
+        status: user.status,
+        newPassword: '',
+        showPassword: false
+      };
+      renderEditPanel();
+    }
+
+    function cancelEditUser() {
+      state.isEditing = false;
+      state.editDraft = null;
+      renderEditPanel();
+    }
+
+    function computePreviewBalance(currentBalance, draft) {
+      const delta = Math.max(0, parseFloat(draft.balanceDeltaInput) || 0);
+      return draft.balanceMode === 'reduce' ? Math.max(0, currentBalance - delta) : currentBalance + delta;
+    }
+
+    function renderEditPanel() {
+      const panel = document.getElementById('edit-user-panel');
+      const user = getSelectedUser();
+      if (!state.isEditing || !state.editDraft || !user) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+        return;
+      }
+      panel.classList.remove('hidden');
+      const d = state.editDraft;
+      const isAdd = d.balanceMode === 'add';
+      const isFrozen = d.status === 'Frozen';
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between border-b border-sand pb-3">
+          <h3 class="font-display text-2xl font-bold text-indigoDeep">Edit User — ${user.name}</h3>
+          <button type="button" onclick="cancelEditUser()" class="px-3 py-1.5 rounded-xl bg-cream text-xs font-bold text-muted border border-sand">Cancel ✕</button>
+        </div>
+        <form onsubmit="handleSaveUserChanges(event)" class="space-y-4">
+          <div class="bg-cream rounded-2xl p-4 border border-sand space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-indigoDeep">1. Balance (₹)</label>
+              <div class="inline-flex rounded-xl bg-white p-1 border border-sand">
+                <button type="button" onclick="setBalanceMode('add')" class="px-3 py-1 rounded-lg text-xs font-bold ${isAdd ? 'bg-emeraldCraft text-white' : 'text-muted'}">+ Add</button>
+                <button type="button" onclick="setBalanceMode('reduce')" class="px-3 py-1 rounded-lg text-xs font-bold ${!isAdd ? 'bg-terracotta text-white' : 'text-muted'}">− Reduce</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <input type="number" step="0.01" min="0" value="${d.balanceDeltaInput}" oninput="onDraftBalanceInput(this.value)" placeholder="0.00" class="w-full bg-white border border-sand rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-ink outline-none" />
+              <div class="bg-white rounded-xl p-3 border border-sand flex justify-between items-center">
+                <span class="text-xs text-muted">Result:</span>
+                <span id="preview-resulting-balance" class="font-mono text-sm font-extrabold text-indigoDeep">${formatINR(computePreviewBalance(user.balance, d))}</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-cream rounded-2xl p-4 border border-sand">
+              <label class="block text-xs font-bold text-indigoDeep mb-1">2. Credit Score (0–100)</label>
+              <input type="number" min="0" max="100" value="${d.creditScore}" oninput="state.editDraft.creditScore = this.value" class="w-full bg-white border border-sand rounded-xl px-3.5 py-2 text-sm font-mono font-bold outline-none" />
+            </div>
+            <div class="bg-cream rounded-2xl p-4 border border-sand">
+              <label class="block text-xs font-bold text-indigoDeep mb-1">3. VIP Tier</label>
+              <input type="text" value="${d.vipTier}" oninput="state.editDraft.vipTier = this.value.toUpperCase()" class="w-full bg-white border border-sand rounded-xl px-3.5 py-2 text-sm font-mono font-bold uppercase outline-none" />
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2">
+            <label class="block text-xs font-bold text-indigoDeep">4. Account Status</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setDraftStatus('Active')" class="py-2 rounded-xl text-xs font-extrabold border ${!isFrozen ? 'bg-emeraldCraft text-white border-emeraldCraft' : 'bg-white text-muted border-sand'}">● Active</button>
+              <button type="button" onclick="setDraftStatus('Frozen')" class="py-2 rounded-xl text-xs font-extrabold border ${isFrozen ? 'bg-red-600 text-white border-red-600' : 'bg-white text-muted border-sand'}">❄ Frozen</button>
+            </div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border border-sand space-y-1.5">
+            <label class="block text-xs font-bold text-indigoDeep">5. Change User Password</label>
+            <input type="password" value="${d.newPassword}" oninput="state.editDraft.newPassword = this.value" placeholder="Enter new password..." class="w-full bg-white border border-sand rounded-xl px-3.5 py-2 text-xs font-mono outline-none" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-extrabold uppercase tracking-wider shadow-sm">Save Changes ✓</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function setBalanceMode(mode) {
+      if (!state.editDraft) return;
+      state.editDraft.balanceMode = mode;
+      renderEditPanel();
+    }
+
+    function onDraftBalanceInput(val) {
+      if (!state.editDraft) return;
+      state.editDraft.balanceDeltaInput = val;
+      const user = getSelectedUser();
+      const el = document.getElementById('preview-resulting-balance');
+      if (user && el) el.textContent = formatINR(computePreviewBalance(user.balance, state.editDraft));
+    }
+
+    function setDraftStatus(status) {
+      if (!state.editDraft) return;
+      state.editDraft.status = status;
+      renderEditPanel();
+    }
+
+    async function handleSaveUserChanges(event) {
+      event.preventDefault();
+      const user = getSelectedUser();
+      const d = state.editDraft;
+      if (!user || !d) return;
+
+      const delta = Math.max(0, parseFloat(d.balanceDeltaInput) || 0);
+      const newBalance = d.balanceMode === 'reduce' ? Math.max(0, user.balance - delta) : user.balance + delta;
+      const newCredit = Math.max(0, Math.min(100, parseInt(d.creditScore, 10) || user.creditScore));
+      const newVip = (d.vipTier || user.vipTier).trim().toUpperCase();
+      const newStatus = d.status === 'Frozen' ? 'Frozen' : 'Active';
+
+      user.balance = newBalance;
+      user.creditScore = newCredit;
+      user.vipTier = newVip;
+      user.status = newStatus;
+      if (d.newPassword.trim()) user.passwordMasked = '••••••••••••';
+
+      const summary = `Updated ${user.name}: ${formatINR(newBalance)}, Credit ${newCredit}, ${newVip}, ${newStatus}`;
+      state.auditLogs.unshift({
+        id: 'AUD-' + Math.floor(100 + Math.random() * 899),
+        time: 'Just now',
+        userName: user.name,
+        phone: user.phone,
+        summary
+      });
+
+      setApiPreview('PATCH', `/api/admin/users/${user.id}`, { updated: true, user }, '200 OK');
+      if (state.backendOnline) {
+        try {
+          await apiCall(`/admin/users/${user.id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ balance: newBalance, creditScore: newCredit, vipTier: newVip, status: newStatus, newPassword: d.newPassword.trim() || undefined, summary })
+          });
+        } catch (_) {}
+      }
+
+      state.isEditing = false;
+      state.editDraft = null;
+      renderSampleChips();
+      renderUserDetail();
+      renderEditPanel();
+      renderAuditLogs();
+      showToast(`Saved ${user.name}`);
+    }
+
+    function openAddProductForm() {
+      state.productFormMode = 'add';
+      state.editingProductCode = null;
+      state.productDraft = {
+        code: `IND-${105 + state.products.length}`,
+        name: '',
+        category: 'Textiles',
+        origin: '',
+        artisan: '',
+        price: '',
+        material: '',
+        dimensions: '',
+        featured: false,
+        favoriteOnly: true,
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80',
+        description: ''
+      };
+      renderProductFormPanel();
+    }
+
+    function openEditProductForm(code) {
+      const existing = state.products.find(p => p.code === code);
+      if (!existing) return;
+      state.productFormMode = 'edit';
+      state.editingProductCode = existing.code;
+      state.productDraft = { ...existing };
+      renderProductFormPanel();
+    }
+
+    function closeProductFormPanel() {
+      state.productFormMode = null;
+      state.editingProductCode = null;
+      state.productDraft = null;
+      renderProductFormPanel();
+    }
+
+    function toggleDraftFavoriteOnly(checked) {
+      if (!state.productDraft) return;
+      state.productDraft.favoriteOnly = Boolean(checked);
+      if (state.productDraft.favoriteOnly) state.productDraft.featured = false;
+      renderProductFormPanel();
+    }
+
+    function renderProductFormPanel() {
+      const panel = document.getElementById('product-form-panel');
+      if (!state.productFormMode || !state.productDraft) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+        return;
+      }
+      panel.classList.remove('hidden');
+      const d = state.productDraft;
+      const isAdd = state.productFormMode === 'add';
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between border-b border-sand pb-3">
+          <h3 class="font-display text-2xl font-bold text-indigoDeep">${isAdd ? 'Add New Product' : `Edit ${d.code}`}</h3>
+          <button type="button" onclick="closeProductFormPanel()" class="px-3 py-1.5 rounded-xl bg-cream text-xs font-bold text-muted border border-sand">Cancel ✕</button>
+        </div>
+        <form onsubmit="handleSaveProductForm(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" required ${isAdd ? '' : 'readonly'} value="${d.code}" oninput="state.productDraft.code = this.value.toUpperCase()" placeholder="Product Code (e.g. IND-110)" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase" />
+            <input type="number" required min="1" value="${d.price}" oninput="state.productDraft.price = this.value" placeholder="Price (₹)" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-mono font-bold" />
+          </div>
+          <input type="text" required value="${d.name.replace(/"/g, '&quot;')}" oninput="state.productDraft.name = this.value" placeholder="Product Name" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs font-semibold" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" required value="${d.origin.replace(/"/g, '&quot;')}" oninput="state.productDraft.origin = this.value" placeholder="Origin (e.g. Jaipur, Rajasthan)" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs" />
+            <input type="text" required value="${d.artisan.replace(/"/g, '&quot;')}" oninput="state.productDraft.artisan = this.value" placeholder="Artisan Name" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <textarea rows="2" required oninput="state.productDraft.description = this.value" placeholder="Description" class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-xs">${d.description}</textarea>
+          <label class="flex items-center gap-2 bg-cream p-3 rounded-2xl border border-sand cursor-pointer">
+            <input type="checkbox" ${d.favoriteOnly ? 'checked' : ''} onchange="toggleDraftFavoriteOnly(this.checked)" class="w-4 h-4 accent-terracotta" />
+            <span class="text-xs font-bold text-indigoDeep">Favorite Code Search Only (Hidden from Market &amp; Home List)</span>
+          </label>
+          <div class="flex justify-end gap-2">
+            <button type="submit" class="px-6 py-2.5 rounded-2xl bg-terracotta text-white text-xs font-extrabold uppercase">Save Product ✓</button>
+          </div>
+        </form>
+      `;
+    }
+
+    async function handleSaveProductForm(event) {
+      event.preventDefault();
+      const d = state.productDraft;
+      if (!d) return;
+      const record = {
+        ...d,
+        code: d.code.trim().toUpperCase(),
+        price: Number(d.price) || 1500,
+        favoriteOnly: Boolean(d.favoriteOnly),
+        featured: d.favoriteOnly ? false : Boolean(d.featured)
+      };
+
+      if (state.productFormMode === 'add') {
+        state.products.unshift(record);
+        setApiPreview('POST', '/api/products', { created: true, product: record }, '201 CREATED');
+        if (state.backendOnline) {
+          try { await apiCall('/products', { method: 'POST', body: JSON.stringify(record) }); } catch (_) {}
+        }
+      } else {
+        const idx = state.products.findIndex(p => p.code === state.editingProductCode);
+        if (idx !== -1) state.products[idx] = record;
+        setApiPreview('PUT', `/api/products/${record.code}`, { updated: true, product: record }, '200 OK');
+        if (state.backendOnline) {
+          try { await apiCall(`/products/${record.code}`, { method: 'PUT', body: JSON.stringify(record) }); } catch (_) {}
+        }
+      }
+
+      state.simulatorQuery = record.code;
+      state.productFormMode = null;
+      state.productDraft = null;
+      renderProductManagement();
+      showToast(`Saved ${record.code}`);
+    }
+
+    function handleSimulatorSearch(event) {
+      event.preventDefault();
+      state.simulatorQuery = (document.getElementById('sim-code-input').value || '').trim().toUpperCase();
+      renderSimulator();
+    }
+
+    function renderSimulator() {
+      const container = document.getElementById('sim-result-container');
+      const code = (state.simulatorQuery || '').trim().toUpperCase();
+      const p = state.products.find(item => item.code.toUpperCase() === code);
+      if (!p) {
+        container.innerHTML = `<div class="bg-cream rounded-2xl p-3 text-xs text-terracotta font-semibold">No product matched "${code}"</div>`;
+        return;
+      }
+      container.innerHTML = `
+        <div class="bg-cream rounded-2xl p-3.5 border border-sand flex items-center justify-between gap-2">
+          <div>
+            <p class="font-mono text-xs font-bold text-indigoDeep">${p.code} — ${p.name}</p>
+            <p class="text-[11px] text-muted">${p.favoriteOnly ? 'Hidden from Market & Home List • Shown in Favorite Search' : 'Visible in Market List & Favorite Search'}</p>
+          </div>
+          <span class="font-mono text-xs font-bold text-terracotta">${formatINR(p.price)}</span>
+        </div>
+      `;
+    }
+
+    function renderProductManagement() {
+      const totalCount = state.products.length;
+      const favOnlyCount = state.products.filter(p => p.favoriteOnly).length;
+      document.getElementById('product-stats-row').innerHTML = `
+        <div class="bg-cream rounded-2xl p-3 border border-sand"><p class="text-[9px] font-bold uppercase text-muted">Total</p><p class="font-mono text-base font-bold text-indigoDeep">${totalCount}</p></div>
+        <div class="bg-cream rounded-2xl p-3 border border-sand"><p class="text-[9px] font-bold uppercase text-muted">Market List</p><p class="font-mono text-base font-bold text-emeraldCraft">${totalCount - favOnlyCount}</p></div>
+        <div class="bg-cream rounded-2xl p-3 border border-sand"><p class="text-[9px] font-bold uppercase text-muted">Favorite Only</p><p class="font-mono text-base font-bold text-terracotta">${favOnlyCount}</p></div>
+      `;
+      document.getElementById('catalog-count-badge').textContent = `${totalCount} Items`;
+      document.getElementById('admin-product-list').innerHTML = state.products.map(p => `
+        <article class="bg-cream/80 rounded-2xl p-3.5 border border-sand flex gap-3 items-center justify-between">
+          <div class="min-w-0">
+            <span class="font-mono text-[10px] font-bold text-terracotta">${p.code}</span>
+            <h4 class="font-display text-lg font-bold text-indigoDeep truncate">${p.name}</h4>
+            <p class="font-mono text-xs font-bold text-ink">${formatINR(p.price)} ${p.favoriteOnly ? '• Favorite Only' : '• Market'}</p>
+          </div>
+          <button type="button" onclick="openEditProductForm('${p.code}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigoDeep hover:text-white text-indigoDeep border border-sand text-xs font-bold transition shrink-0">Edit Product</button>
+        </article>
+      `).join('');
+      renderProductFormPanel();
+      renderSimulator();
+    }
+
+    function getAddressSelectedUser() {
+      return state.users.find(u => u.id === state.addressUserId) || null;
+    }
+
+    function renderAddressSampleChips() {
+      const chipsEl = document.getElementById('address-sample-chips');
+      if (!chipsEl) return;
+      chipsEl.innerHTML = state.users.map(u => {
+        const isCurrent = u.id === state.addressUserId && !state.addressNotFoundQuery;
+        return `<button type="button" onclick="selectAddressSamplePhone('${u.phone}')" class="px-3 py-1.5 rounded-xl text-left border transition ${isCurrent ? 'bg-indigoDeep text-white border-indigoDeep' : 'bg-cream hover:bg-sand text-ink border-sand'}"><span class="font-mono text-[11px] font-semibold">${u.phone}</span></button>`;
+      }).join('');
+    }
+
+    function selectAddressSamplePhone(phone) {
+      document.getElementById('search-address-phone-input').value = phone;
+      performAddressSearch(phone);
+    }
+
+    function clearAddressSearchInput() {
+      document.getElementById('search-address-phone-input').value = '';
+      state.addressUserId = null;
+      state.addressNotFoundQuery = null;
+      state.generatedMapPhotoReady = false;
+      renderAddressDetailSection();
+    }
+
+    function handleAddressSearchSubmit(event) {
+      event.preventDefault();
+      performAddressSearch(document.getElementById('search-address-phone-input').value.trim());
+    }
+
+    function performAddressSearch(rawPhone) {
+      state.generatedMapPhotoReady = false;
+      const match = findUserByPhone(rawPhone);
+      if (match) {
+        state.addressUserId = match.id;
+        state.addressNotFoundQuery = null;
+        setApiPreview('GET', `/api/admin/addresses?phone=${encodeURIComponent(rawPhone)}`, {
+          found: true,
+          boundAddress: match.address,
+          trackingNumber: match.trackingNumber,
+          deliveryStatus: match.deliveryStatus,
+          expectedArrival: 'Within 5 to 7 days'
+        }, '200 OK');
+      } else {
+        state.addressUserId = null;
+        state.addressNotFoundQuery = rawPhone;
+      }
+      renderAddressDetailSection();
+    }
+
+    function renderDeliveryMapPhoto(user) {
+      const destShort = (user.address.split(',').slice(-2).join(',') || user.address).trim();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+        <defs>
+          <linearGradient id="bgMap" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F6F1E6"/>
+            <stop offset="100%" stop-color="#E3D7C3"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="420" fill="url(#bgMap)"/>
+        <path d="M155 102 C 265 130, 330 220, 445 225 C 555 230, 610 285, 675 302" fill="none" stroke="#C84B31" stroke-width="6" stroke-linecap="round"/>
+        <rect x="24" y="20" width="752" height="44" rx="12" fill="#1B2A4A"/>
+        <text x="42" y="47" fill="#F3C669" font-family="monospace" font-size="14" font-weight="bold">TRACKING: ${user.trackingNumber}</text>
+        <text x="758" y="47" text-anchor="end" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="bold">${user.deliveryStatus} • WITHIN 5 TO 7 DAYS</text>
+        <g transform="translate(40, 126)">
+          <rect width="245" height="54" rx="12" fill="#FFFFFF" stroke="#DEC496"/>
+          <text x="12" y="21" fill="#C84B31" font-family="sans-serif" font-size="10" font-weight="bold">FROM • COMPANY ADDRESS</text>
+          <text x="12" y="40" fill="#1B2A4A" font-family="sans-serif" font-size="12" font-weight="bold">Johari Bazar, Jaipur, RJ</text>
+        </g>
+        <g transform="translate(485, 316)">
+          <rect width="291" height="78" rx="12" fill="#FFFFFF" stroke="#1F7A5C" stroke-width="1.5"/>
+          <text x="12" y="20" fill="#1F7A5C" font-family="sans-serif" font-size="10" font-weight="bold">TO • BOUND USER ADDRESS</text>
+          <text x="12" y="38" fill="#1E1B18" font-family="sans-serif" font-size="12" font-weight="bold">${user.name}</text>
+          <text x="12" y="54" fill="#6E655F" font-family="sans-serif" font-size="11">${destShort}</text>
+          <text x="12" y="70" fill="#C84B31" font-family="monospace" font-size="10.5" font-weight="bold">Expected Delivery: Within 5 to 7 Days</text>
+        </g>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function generateGoogleMapRoute() {
+      const user = getAddressSelectedUser();
+      if (!user) return;
+      state.generatedMapPhotoReady = true;
+      state.generatedMapUserId = user.id;
+      renderAddressDetailSection();
+      showToast(`Generated delivery photo (${user.trackingNumber}) • 5 to 7 days`, '📦');
+    }
+
+    function renderAddressDetailSection() {
+      renderAddressSampleChips();
+      const container = document.getElementById('address-detail-container');
+      if (!container) return;
+      const user = getAddressSelectedUser();
+      if (!user) {
+        container.innerHTML = `<div class="bg-white rounded-3xl p-5 shadow-soft border border-sand text-center text-xs text-muted">Search a customer phone number above.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <article class="bg-white rounded-3xl p-5 shadow-card border border-sand space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-3.5">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-indigoDeep leading-none">${user.name}</h3>
+              <p class="font-mono text-xs font-semibold text-terracotta mt-1.5">${user.phone}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emeraldCraft/10 text-emeraldCraft border border-emeraldCraft/25">${user.deliveryStatus}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-cream rounded-2xl p-3.5 border border-sand">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Delivery Tracking Number</p>
+              <p class="font-mono text-base font-bold text-indigoDeep mt-1">${user.trackingNumber}</p>
+            </div>
+            <div class="bg-cream rounded-2xl p-3.5 border border-sand">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Delivery Status</p>
+              <p class="text-sm font-extrabold text-emeraldCraft mt-1">${user.deliveryStatus}</p>
+            </div>
+          </div>
+
+          <div class="bg-cream/90 rounded-2xl p-4 border border-sand space-y-2.5 text-xs">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-muted block">From (Company Address)</span>
+              <p class="font-semibold text-indigoDeep mt-0.5">${COMPANY_ORIGIN_ADDRESS}</p>
+            </div>
+            <div class="border-t border-sand pt-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta block">To (Bound User Address)</span>
+              <p class="font-bold text-ink mt-0.5">${user.address}</p>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" onclick="generateGoogleMapRoute()" class="px-5 py-3 rounded-2xl bg-indigoDeep hover:bg-indigoMid text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition flex items-center gap-2">
+              <span>🗺</span>
+              <span>Generate Google Map</span>
+            </button>
+          </div>
+
+          ${
+            state.generatedMapPhotoReady && state.generatedMapUserId === user.id
+              ? `
+                <div class="bg-emeraldCraft/10 border border-emeraldCraft/30 rounded-2xl p-3.5 space-y-2.5 animate-fade-up">
+                  <div class="rounded-2xl overflow-hidden border border-emeraldCraft/25 bg-white">
+                    <img
+                      src="${renderDeliveryMapPhoto(user)}"
+                      alt="Tracking ${user.trackingNumber}, from ${COMPANY_ORIGIN_ADDRESS} to ${user.address}, status ${user.deliveryStatus}, expected arrival within 5 to 7 days"
+                      class="w-full h-auto block object-cover"
+                    />
+                  </div>
+                  <div class="bg-white/90 rounded-xl p-3 border border-emeraldCraft/20 text-xs space-y-1">
+                    <p><strong class="text-indigoDeep">Tracking Number:</strong> <span class="font-mono font-bold">${user.trackingNumber}</span></p>
+                    <p><strong class="text-indigoDeep">Delivery Route:</strong> ${COMPANY_ORIGIN_ADDRESS} → <span class="font-semibold">${user.address}</span></p>
+                    <p><strong class="text-indigoDeep">Delivery Status:</strong> <span class="text-emeraldCraft font-bold">${user.deliveryStatus}</span></p>
+                    <p><strong class="text-indigoDeep">Expected Arrival:</strong> <span class="text-terracotta font-bold">Within 5 to 7 days</span></p>
+                  </div>
+                </div>
+              `
+              : ''
+          }
+        </article>
+      `;
+    }
+
+    function renderAuditLogs() {
+      const listEl = document.getElementById('audit-log-list');
+      document.getElementById('audit-count-label').textContent = `${state.auditLogs.length} log${state.auditLogs.length === 1 ? '' : 's'}`;
+      listEl.innerHTML = state.auditLogs.map(item => `
+        <div class="bg-cream rounded-2xl p-3 border border-sand space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold text-indigoDeep">${item.id} • ${item.phone}</span>
+            <span class="font-mono text-[10px] text-muted">${item.time}</span>
+          </div>
+          <p class="text-xs font-bold text-ink">${item.userName}</p>
+          <p class="text-[11px] text-terracotta font-medium">${item.summary}</p>
+        </div>
+      `).join('');
+    }
+
+    renderSampleChips();
+    renderUserDetail();
+    renderEditPanel();
+    renderAuditLogs();
+    setApiPreview('GET', '/api/admin/users?phone=%2B91%2098765%2043210', { found: true, user: getSelectedUser() }, '200 OK');
+    syncFromBackend();
+  </script>
+</body>
+</html>
